@@ -1,0 +1,11 @@
+# Contains a real API token - never commit.
+.env
+
+# Runtime artifacts (downloaded zips, extracted results, logs).
+output/
+
+# Isolated virtual environment for this component (created with `uv venv`).
+.venv/
+
+__pycache__/
+*.pyc

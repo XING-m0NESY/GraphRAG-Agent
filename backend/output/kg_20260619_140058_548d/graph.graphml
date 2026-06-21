@@ -1,0 +1,117 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d2" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d1" for="node" attr.name="entity_type" attr.type="string" />
+  <key id="d0" for="node" attr.name="label" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="e1">
+      <data key="d0">8086汇编语言课程</data>
+      <data key="d1">Event</data>
+    </node>
+    <node id="e2">
+      <data key="d0">我</data>
+      <data key="d1">Person</data>
+    </node>
+    <node id="e3">
+      <data key="d0">高级语言</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e4">
+      <data key="d0">计算机底层运行逻辑</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e5">
+      <data key="d0">寄存器</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e6">
+      <data key="d0">内存地址</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e7">
+      <data key="d0">分段寻址</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e8">
+      <data key="d0">八个综合实验</data>
+      <data key="d1">Event</data>
+    </node>
+    <node id="e9">
+      <data key="d0">进制转换</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e10">
+      <data key="d0">计算器程序</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e11">
+      <data key="d0">打字练习</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e12">
+      <data key="d0">图形动画</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e13">
+      <data key="d0">磁盘操作</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e14">
+      <data key="d0">模块化编程思路</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e15">
+      <data key="d0">数据缓存</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e16">
+      <data key="d0">现场保护</data>
+      <data key="d1">Other</data>
+    </node>
+    <edge source="e1" target="e5">
+      <data key="d2">包含概念</data>
+    </edge>
+    <edge source="e1" target="e6">
+      <data key="d2">包含概念</data>
+    </edge>
+    <edge source="e1" target="e7">
+      <data key="d2">包含概念</data>
+    </edge>
+    <edge source="e2" target="e1">
+      <data key="d2">学习</data>
+    </edge>
+    <edge source="e2" target="e3">
+      <data key="d2">此前认知停留在</data>
+    </edge>
+    <edge source="e2" target="e4">
+      <data key="d2">通过课程读懂</data>
+    </edge>
+    <edge source="e2" target="e8">
+      <data key="d2">完成</data>
+    </edge>
+    <edge source="e2" target="e14">
+      <data key="d2">掌握</data>
+    </edge>
+    <edge source="e2" target="e15">
+      <data key="d2">理解重要性</data>
+    </edge>
+    <edge source="e2" target="e16">
+      <data key="d2">理解重要性</data>
+    </edge>
+    <edge source="e8" target="e9">
+      <data key="d2">包含项目</data>
+    </edge>
+    <edge source="e8" target="e10">
+      <data key="d2">包含项目</data>
+    </edge>
+    <edge source="e8" target="e11">
+      <data key="d2">包含项目</data>
+    </edge>
+    <edge source="e8" target="e12">
+      <data key="d2">包含项目</data>
+    </edge>
+    <edge source="e8" target="e13">
+      <data key="d2">包含项目</data>
+    </edge>
+  </graph>
+</graphml>

@@ -1,0 +1,146 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d2" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d1" for="node" attr.name="entity_type" attr.type="string" />
+  <key id="d0" for="node" attr.name="label" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="e1">
+      <data key="d0">大模型应用开发实习生</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e2">
+      <data key="d0">辽宁师范大学</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e3">
+      <data key="d0">计算机科学与技术</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e4">
+      <data key="d0">Python</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e5">
+      <data key="d0">Java</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e6">
+      <data key="d0">SQL</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e7">
+      <data key="d0">LangChain</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e8">
+      <data key="d0">LangGraph</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e9">
+      <data key="d0">Dify</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e10">
+      <data key="d0">Milvus</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e11">
+      <data key="d0">n8n</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e12">
+      <data key="d0">FastAPI</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e13">
+      <data key="d0">SpringBoot</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e14">
+      <data key="d0">LoRA</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e15">
+      <data key="d0">PyCharm</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e16">
+      <data key="d0">Git</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e17">
+      <data key="d0">Postman</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e18">
+      <data key="d0">Jupyter</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e19">
+      <data key="d0">IDEA</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e20">
+      <data key="d0">企业级 GraphRAG 本地多模态知识库构建</data>
+      <data key="d1">Event</data>
+    </node>
+    <node id="e21">
+      <data key="d0">Neo4j</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e22">
+      <data key="d0">Microsoft GraphRAG</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e23">
+      <data key="d0">基于 Multi-Agent 架构的游戏饰品购买智能咨询系统开发</data>
+      <data key="d1">Event</data>
+    </node>
+    <node id="e24">
+      <data key="d0">DeepSeek</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e25">
+      <data key="d0">Text2Cypher</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e26">
+      <data key="d0">大学英语4级</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e27">
+      <data key="d0">大学英语6级</data>
+      <data key="d1">Other</data>
+    </node>
+    <edge source="e1" target="e2">
+      <data key="d2">意向岗位</data>
+    </edge>
+    <edge source="e2" target="e3">
+      <data key="d2">就读于</data>
+    </edge>
+    <edge source="e20" target="e21">
+      <data key="d2">使用技术</data>
+    </edge>
+    <edge source="e20" target="e22">
+      <data key="d2">使用技术</data>
+    </edge>
+    <edge source="e23" target="e7">
+      <data key="d2">使用技术</data>
+    </edge>
+    <edge source="e23" target="e24">
+      <data key="d2">使用技术</data>
+    </edge>
+    <edge source="e23" target="e21">
+      <data key="d2">使用技术</data>
+    </edge>
+    <edge source="e23" target="e22">
+      <data key="d2">使用技术</data>
+    </edge>
+    <edge source="e23" target="e12">
+      <data key="d2">使用技术</data>
+    </edge>
+    <edge source="e23" target="e25">
+      <data key="d2">使用技术</data>
+    </edge>
+  </graph>
+</graphml>

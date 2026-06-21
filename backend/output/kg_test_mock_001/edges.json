@@ -1,0 +1,90 @@
+[
+  {
+    "edge_id": "openai__签署协议__anthropic__0",
+    "source_node_id": "openai",
+    "source_label": "OpenAI",
+    "relation": "签署协议",
+    "target_node_id": "anthropic",
+    "target_label": "Anthropic",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          111,
+          170,
+          723,
+          209
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "sam_altman__任职于__openai__1",
+    "source_node_id": "sam_altman",
+    "source_label": "Sam Altman",
+    "relation": "任职于",
+    "target_node_id": "openai",
+    "target_label": "OpenAI",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          111,
+          251,
+          400,
+          280
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "dario_amodei__创立__anthropic__2",
+    "source_node_id": "dario_amodei",
+    "source_label": "Dario Amodei",
+    "relation": "创立",
+    "target_node_id": "anthropic",
+    "target_label": "Anthropic",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          111,
+          281,
+          400,
+          310
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "openai__位于__san_francisco__3",
+    "source_node_id": "openai",
+    "source_label": "OpenAI",
+    "relation": "位于",
+    "target_node_id": "san_francisco",
+    "target_label": "San Francisco",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          111,
+          311,
+          723,
+          340
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  }
+]

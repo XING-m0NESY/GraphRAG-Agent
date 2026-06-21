@@ -1,0 +1,240 @@
+[
+  {
+    "edge_id": "1__所属机构__7__0",
+    "source_node_id": "1",
+    "source_label": "Liaoning Normal University",
+    "relation": "所属机构",
+    "target_node_id": "7",
+    "target_label": "吴宗兴",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "7__提交__2__1",
+    "source_node_id": "7",
+    "source_label": "吴宗兴",
+    "relation": "提交",
+    "target_node_id": "2",
+    "target_label": "人工智能结课报告",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "2__包含题目__3__2",
+    "source_node_id": "2",
+    "source_label": "人工智能结课报告",
+    "relation": "包含题目",
+    "target_node_id": "3",
+    "target_label": "基于 Java 实现 KMeans 聚类算法",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "7__专业__4__3",
+    "source_node_id": "7",
+    "source_label": "吴宗兴",
+    "relation": "专业",
+    "target_node_id": "4",
+    "target_label": "计算机科学与技术",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "7__班级__5__4",
+    "source_node_id": "7",
+    "source_label": "吴宗兴",
+    "relation": "班级",
+    "target_node_id": "5",
+    "target_label": "应用4班",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "7__学号__6__5",
+    "source_node_id": "7",
+    "source_label": "吴宗兴",
+    "relation": "学号",
+    "target_node_id": "6",
+    "target_label": "202421011753",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "7__日期__8__6",
+    "source_node_id": "7",
+    "source_label": "吴宗兴",
+    "relation": "日期",
+    "target_node_id": "8",
+    "target_label": "2026 年 6 月 1 日",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "3__编程语言__9__7",
+    "source_node_id": "3",
+    "source_label": "基于 Java 实现 KMeans 聚类算法",
+    "relation": "编程语言",
+    "target_node_id": "9",
+    "target_label": "Java",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "9__版本__10__8",
+    "source_node_id": "9",
+    "source_label": "Java",
+    "relation": "版本",
+    "target_node_id": "10",
+    "target_label": "JDK 1.8",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "3__开发工具__11__9",
+    "source_node_id": "3",
+    "source_label": "基于 Java 实现 KMeans 聚类算法",
+    "relation": "开发工具",
+    "target_node_id": "11",
+    "target_label": "IDEA",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "3__开发工具__12__10",
+    "source_node_id": "3",
+    "source_label": "基于 Java 实现 KMeans 聚类算法",
+    "relation": "开发工具",
+    "target_node_id": "12",
+    "target_label": "Eclipse",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "3__算法__13__11",
+    "source_node_id": "3",
+    "source_label": "基于 Java 实现 KMeans 聚类算法",
+    "relation": "算法",
+    "target_node_id": "13",
+    "target_label": "KMeans",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "13__数据点类__14__12",
+    "source_node_id": "13",
+    "source_label": "KMeans",
+    "relation": "数据点类",
+    "target_node_id": "14",
+    "target_label": "Point",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "13__主类__15__13",
+    "source_node_id": "13",
+    "source_label": "KMeans",
+    "relation": "主类",
+    "target_node_id": "15",
+    "target_label": "KMeans",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,40 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d2" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d1" for="node" attr.name="entity_type" attr.type="string" />
+  <key id="d0" for="node" attr.name="label" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="openai">
+      <data key="d0">OpenAI</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="anthropic">
+      <data key="d0">Anthropic</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="sam_altman">
+      <data key="d0">Sam Altman</data>
+      <data key="d1">Person</data>
+    </node>
+    <node id="dario_amodei">
+      <data key="d0">Dario Amodei</data>
+      <data key="d1">Person</data>
+    </node>
+    <node id="san_francisco">
+      <data key="d0">San Francisco</data>
+      <data key="d1">Location</data>
+    </node>
+    <edge source="openai" target="anthropic">
+      <data key="d2">签署协议</data>
+    </edge>
+    <edge source="openai" target="san_francisco">
+      <data key="d2">位于</data>
+    </edge>
+    <edge source="sam_altman" target="openai">
+      <data key="d2">任职于</data>
+    </edge>
+    <edge source="dario_amodei" target="anthropic">
+      <data key="d2">创立</data>
+    </edge>
+  </graph>
+</graphml>

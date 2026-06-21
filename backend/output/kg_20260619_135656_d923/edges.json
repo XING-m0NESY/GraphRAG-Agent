@@ -1,0 +1,121 @@
+[
+  {
+    "edge_id": "e1__使用__e2__0",
+    "source_node_id": "e1",
+    "source_label": "CMOS 时间和日期",
+    "relation": "使用",
+    "target_node_id": "e2",
+    "target_label": "CMOS",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e1__读取__e3__1",
+    "source_node_id": "e1",
+    "source_label": "CMOS 时间和日期",
+    "relation": "读取",
+    "target_node_id": "e3",
+    "target_label": "RTC",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e1__转换__e4__2",
+    "source_node_id": "e1",
+    "source_label": "CMOS 时间和日期",
+    "relation": "转换",
+    "target_node_id": "e4",
+    "target_label": "BCD",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e1__调用__e5__3",
+    "source_node_id": "e1",
+    "source_label": "CMOS 时间和日期",
+    "relation": "调用",
+    "target_node_id": "e5",
+    "target_label": "DOS",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e6__包含__e7__4",
+    "source_node_id": "e6",
+    "source_label": "英文打字练习软件",
+    "relation": "包含",
+    "target_node_id": "e7",
+    "target_label": "照打",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e6__包含__e8__5",
+    "source_node_id": "e6",
+    "source_label": "英文打字练习软件",
+    "relation": "包含",
+    "target_node_id": "e8",
+    "target_label": "覆盖打",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e6__包含__e9__6",
+    "source_node_id": "e6",
+    "source_label": "英文打字练习软件",
+    "relation": "包含",
+    "target_node_id": "e9",
+    "target_label": "名次显示",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  }
+]

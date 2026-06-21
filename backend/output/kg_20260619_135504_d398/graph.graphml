@@ -1,0 +1,110 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d2" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d1" for="node" attr.name="entity_type" attr.type="string" />
+  <key id="d0" for="node" attr.name="label" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="1">
+      <data key="d0">Liaoning Normal University</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="2">
+      <data key="d0">人工智能结课报告</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="3">
+      <data key="d0">基于 Java 实现 KMeans 聚类算法</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="4">
+      <data key="d0">计算机科学与技术</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="5">
+      <data key="d0">应用4班</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="6">
+      <data key="d0">202421011753</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="7">
+      <data key="d0">吴宗兴</data>
+      <data key="d1">Person</data>
+    </node>
+    <node id="8">
+      <data key="d0">2026 年 6 月 1 日</data>
+      <data key="d1">Event</data>
+    </node>
+    <node id="9">
+      <data key="d0">Java</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="10">
+      <data key="d0">JDK 1.8</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="11">
+      <data key="d0">IDEA</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="12">
+      <data key="d0">Eclipse</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="13">
+      <data key="d0">KMeans</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="14">
+      <data key="d0">Point</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="15">
+      <data key="d0">KMeans</data>
+      <data key="d1">Other</data>
+    </node>
+    <edge source="1" target="7">
+      <data key="d2">所属机构</data>
+    </edge>
+    <edge source="2" target="3">
+      <data key="d2">包含题目</data>
+    </edge>
+    <edge source="3" target="9">
+      <data key="d2">编程语言</data>
+    </edge>
+    <edge source="3" target="11">
+      <data key="d2">开发工具</data>
+    </edge>
+    <edge source="3" target="12">
+      <data key="d2">开发工具</data>
+    </edge>
+    <edge source="3" target="13">
+      <data key="d2">算法</data>
+    </edge>
+    <edge source="7" target="2">
+      <data key="d2">提交</data>
+    </edge>
+    <edge source="7" target="4">
+      <data key="d2">专业</data>
+    </edge>
+    <edge source="7" target="5">
+      <data key="d2">班级</data>
+    </edge>
+    <edge source="7" target="6">
+      <data key="d2">学号</data>
+    </edge>
+    <edge source="7" target="8">
+      <data key="d2">日期</data>
+    </edge>
+    <edge source="9" target="10">
+      <data key="d2">版本</data>
+    </edge>
+    <edge source="13" target="14">
+      <data key="d2">数据点类</data>
+    </edge>
+    <edge source="13" target="15">
+      <data key="d2">主类</data>
+    </edge>
+  </graph>
+</graphml>

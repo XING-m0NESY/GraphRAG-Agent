@@ -1,0 +1,117 @@
+[
+  {
+    "node_id": "openai",
+    "label": "OpenAI",
+    "entity_type": "Organization",
+    "occurrence_count": 2,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          111,
+          170,
+          723,
+          209
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "anthropic",
+    "label": "Anthropic",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          111,
+          210,
+          723,
+          250
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "sam_altman",
+    "label": "Sam Altman",
+    "entity_type": "Person",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          111,
+          251,
+          400,
+          280
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Person"
+    }
+  },
+  {
+    "node_id": "dario_amodei",
+    "label": "Dario Amodei",
+    "entity_type": "Person",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          111,
+          281,
+          400,
+          310
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Person"
+    }
+  },
+  {
+    "node_id": "san_francisco",
+    "label": "San Francisco",
+    "entity_type": "Location",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          111,
+          311,
+          400,
+          340
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Location"
+    }
+  }
+]

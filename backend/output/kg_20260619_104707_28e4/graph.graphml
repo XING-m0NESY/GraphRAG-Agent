@@ -1,0 +1,234 @@
+<?xml version='1.0' encoding='utf-8'?>
+<graphml xmlns="http://graphml.graphdrawing.org/xmlns" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://graphml.graphdrawing.org/xmlns http://graphml.graphdrawing.org/xmlns/1.0/graphml.xsd">
+  <key id="d2" for="edge" attr.name="relation" attr.type="string" />
+  <key id="d1" for="node" attr.name="entity_type" attr.type="string" />
+  <key id="d0" for="node" attr.name="label" attr.type="string" />
+  <graph edgedefault="directed">
+    <node id="e1">
+      <data key="d0">李明</data>
+      <data key="d1">Person</data>
+    </node>
+    <node id="e2">
+      <data key="d0">北京大学计算机科学技术研究所</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e3">
+      <data key="d0">清华大学</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e4">
+      <data key="d0">张教授</data>
+      <data key="d1">Person</data>
+    </node>
+    <node id="e5">
+      <data key="d0">中国科学院</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e6">
+      <data key="d0">深度学习模型可解释性研究</data>
+      <data key="d1">Event</data>
+    </node>
+    <node id="e7">
+      <data key="d0">国家自然科学基金</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e8">
+      <data key="d0">《自然·机器智能》</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e9">
+      <data key="d0">《IEEE模式分析与机器智能汇刊》</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e10">
+      <data key="d0">王芳</data>
+      <data key="d1">Person</data>
+    </node>
+    <node id="e11">
+      <data key="d0">北京大学</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e12">
+      <data key="d0">多模态知识图谱构建</data>
+      <data key="d1">Event</data>
+    </node>
+    <node id="e13">
+      <data key="d0">科技部重点研发计划</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e14">
+      <data key="d0">百度公司</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e15">
+      <data key="d0">阿里巴巴达摩院</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e16">
+      <data key="d0">中国科学技术大学</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e17">
+      <data key="d0">赵强</data>
+      <data key="d1">Person</data>
+    </node>
+    <node id="e18">
+      <data key="d0">百度百科知识抽取系统</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e19">
+      <data key="d0">国际数据科学会议</data>
+      <data key="d1">Event</data>
+    </node>
+    <node id="e20">
+      <data key="d0">《面向开放域的实体链接与关系联合抽取》</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e21">
+      <data key="d0">上海交通大学</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e22">
+      <data key="d0">陈教授</data>
+      <data key="d1">Person</data>
+    </node>
+    <node id="e23">
+      <data key="d0">OpenKG</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e24">
+      <data key="d0">国家图书馆</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e25">
+      <data key="d0">北京市海淀区</data>
+      <data key="d1">Location</data>
+    </node>
+    <node id="e26">
+      <data key="d0">人工智能产业联盟</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e27">
+      <data key="d0">杭州市未来科技城</data>
+      <data key="d1">Location</data>
+    </node>
+    <node id="e28">
+      <data key="d0">协和医院</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e29">
+      <data key="d0">阿里云</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e30">
+      <data key="d0">中国工商银行</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e31">
+      <data key="d0">教育部教育技术与资源发展中心</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e32">
+      <data key="d0">Wikidata</data>
+      <data key="d1">Other</data>
+    </node>
+    <node id="e33">
+      <data key="d0">德国马克斯·普朗克信息学研究所</data>
+      <data key="d1">Organization</data>
+    </node>
+    <node id="e34">
+      <data key="d0">米勒教授</data>
+      <data key="d1">Person</data>
+    </node>
+    <edge source="e1" target="e2">
+      <data key="d2">工作于</data>
+    </edge>
+    <edge source="e1" target="e3">
+      <data key="d2">毕业于</data>
+    </edge>
+    <edge source="e1" target="e4">
+      <data key="d2">导师为</data>
+    </edge>
+    <edge source="e1" target="e22">
+      <data key="d2">合作者</data>
+    </edge>
+    <edge source="e1" target="e23">
+      <data key="d2">联合发布</data>
+    </edge>
+    <edge source="e4" target="e5">
+      <data key="d2">任职于</data>
+    </edge>
+    <edge source="e4" target="e6">
+      <data key="d2">主持项目</data>
+    </edge>
+    <edge source="e6" target="e7">
+      <data key="d2">资助方</data>
+    </edge>
+    <edge source="e6" target="e8">
+      <data key="d2">成果发表于</data>
+    </edge>
+    <edge source="e6" target="e9">
+      <data key="d2">成果发表于</data>
+    </edge>
+    <edge source="e10" target="e1">
+      <data key="d2">是学生</data>
+    </edge>
+    <edge source="e10" target="e11">
+      <data key="d2">就读于</data>
+    </edge>
+    <edge source="e10" target="e12">
+      <data key="d2">参与课题</data>
+    </edge>
+    <edge source="e10" target="e17">
+      <data key="d2">合作者</data>
+    </edge>
+    <edge source="e10" target="e20">
+      <data key="d2">发表论文</data>
+    </edge>
+    <edge source="e12" target="e13">
+      <data key="d2">隶属于</data>
+    </edge>
+    <edge source="e12" target="e1">
+      <data key="d2">牵头人</data>
+    </edge>
+    <edge source="e12" target="e14">
+      <data key="d2">合作单位</data>
+    </edge>
+    <edge source="e12" target="e15">
+      <data key="d2">合作单位</data>
+    </edge>
+    <edge source="e12" target="e16">
+      <data key="d2">合作单位</data>
+    </edge>
+    <edge source="e17" target="e14">
+      <data key="d2">任职于</data>
+    </edge>
+    <edge source="e17" target="e18">
+      <data key="d2">主导开发</data>
+    </edge>
+    <edge source="e20" target="e19">
+      <data key="d2">发表于</data>
+    </edge>
+    <edge source="e22" target="e21">
+      <data key="d2">任职于</data>
+    </edge>
+    <edge source="e23" target="e32">
+      <data key="d2">合作项目</data>
+    </edge>
+    <edge source="e24" target="e25">
+      <data key="d2">位于</data>
+    </edge>
+    <edge source="e26" target="e27">
+      <data key="d2">秘书处位于</data>
+    </edge>
+    <edge source="e28" target="e29">
+      <data key="d2">合作方</data>
+    </edge>
+    <edge source="e32" target="e34">
+      <data key="d2">项目负责人</data>
+    </edge>
+    <edge source="e34" target="e33">
+      <data key="d2">任职于</data>
+    </edge>
+  </graph>
+</graphml>

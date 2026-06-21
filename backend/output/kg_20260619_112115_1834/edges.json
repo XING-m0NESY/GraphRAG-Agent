@@ -1,0 +1,206 @@
+[
+  {
+    "edge_id": "e2__就读于__e3__0",
+    "source_node_id": "e2",
+    "source_label": "辽宁师范大学",
+    "relation": "就读于",
+    "target_node_id": "e3",
+    "target_label": "计算机科学与技术",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e1__意向岗位__e2__1",
+    "source_node_id": "e1",
+    "source_label": "大模型应用开发实习生",
+    "relation": "意向岗位",
+    "target_node_id": "e2",
+    "target_label": "辽宁师范大学",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e20__涉及技术__e22__2",
+    "source_node_id": "e20",
+    "source_label": "企业级 GraphRAG 本地多模态知识库构建",
+    "relation": "涉及技术",
+    "target_node_id": "e22",
+    "target_label": "Neo4j",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e20__涉及技术__e23__3",
+    "source_node_id": "e20",
+    "source_label": "企业级 GraphRAG 本地多模态知识库构建",
+    "relation": "涉及技术",
+    "target_node_id": "e23",
+    "target_label": "Microsoft GraphRAG",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e20__应用场景__e21__4",
+    "source_node_id": "e20",
+    "source_label": "企业级 GraphRAG 本地多模态知识库构建",
+    "relation": "应用场景",
+    "target_node_id": "e21",
+    "target_label": "游戏饰品购买业务",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e24__涉及技术__e7__5",
+    "source_node_id": "e24",
+    "source_label": "基于 Multi-Agent 架构的游戏饰品购买智能咨询系统开发",
+    "relation": "涉及技术",
+    "target_node_id": "e7",
+    "target_label": "LangChain",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e24__涉及技术__e8__6",
+    "source_node_id": "e24",
+    "source_label": "基于 Multi-Agent 架构的游戏饰品购买智能咨询系统开发",
+    "relation": "涉及技术",
+    "target_node_id": "e8",
+    "target_label": "LangGraph",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e24__涉及技术__e25__7",
+    "source_node_id": "e24",
+    "source_label": "基于 Multi-Agent 架构的游戏饰品购买智能咨询系统开发",
+    "relation": "涉及技术",
+    "target_node_id": "e25",
+    "target_label": "DeepSeek",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e24__涉及技术__e22__8",
+    "source_node_id": "e24",
+    "source_label": "基于 Multi-Agent 架构的游戏饰品购买智能咨询系统开发",
+    "relation": "涉及技术",
+    "target_node_id": "e22",
+    "target_label": "Neo4j",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e24__涉及技术__e23__9",
+    "source_node_id": "e24",
+    "source_label": "基于 Multi-Agent 架构的游戏饰品购买智能咨询系统开发",
+    "relation": "涉及技术",
+    "target_node_id": "e23",
+    "target_label": "Microsoft GraphRAG",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e24__涉及技术__e12__10",
+    "source_node_id": "e24",
+    "source_label": "基于 Multi-Agent 架构的游戏饰品购买智能咨询系统开发",
+    "relation": "涉及技术",
+    "target_node_id": "e12",
+    "target_label": "FastAPI",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e24__应用场景__e21__11",
+    "source_node_id": "e24",
+    "source_label": "基于 Multi-Agent 架构的游戏饰品购买智能咨询系统开发",
+    "relation": "应用场景",
+    "target_node_id": "e21",
+    "target_label": "游戏饰品购买业务",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  }
+]

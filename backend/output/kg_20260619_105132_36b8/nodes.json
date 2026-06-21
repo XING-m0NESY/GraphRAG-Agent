@@ -1,0 +1,922 @@
+[
+  {
+    "node_id": "e1",
+    "label": "李明",
+    "entity_type": "Person",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Person"
+    }
+  },
+  {
+    "node_id": "e2",
+    "label": "北京大学计算机科学技术研究所",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e3",
+    "label": "清华大学",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e4",
+    "label": "张教授",
+    "entity_type": "Person",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Person"
+    }
+  },
+  {
+    "node_id": "e5",
+    "label": "中国科学院",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e6",
+    "label": "深度学习模型可解释性研究",
+    "entity_type": "Event",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Event"
+    }
+  },
+  {
+    "node_id": "e7",
+    "label": "国家自然科学基金",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e8",
+    "label": "《自然·机器智能》",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e9",
+    "label": "《IEEE模式分析与机器智能汇刊》",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e10",
+    "label": "王芳",
+    "entity_type": "Person",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Person"
+    }
+  },
+  {
+    "node_id": "e11",
+    "label": "北京大学",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e12",
+    "label": "多模态知识图谱构建",
+    "entity_type": "Event",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Event"
+    }
+  },
+  {
+    "node_id": "e13",
+    "label": "科技部重点研发计划",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e14",
+    "label": "新一代人工智能",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e15",
+    "label": "百度公司",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e16",
+    "label": "阿里巴巴达摩院",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e17",
+    "label": "中国科学技术大学",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e18",
+    "label": "赵强",
+    "entity_type": "Person",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Person"
+    }
+  },
+  {
+    "node_id": "e19",
+    "label": "百度百科知识抽取系统",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e20",
+    "label": "国际数据科学会议",
+    "entity_type": "Event",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Event"
+    }
+  },
+  {
+    "node_id": "e21",
+    "label": "面向开放域的实体链接与关系联合抽取",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e22",
+    "label": "上海交通大学",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e23",
+    "label": "陈教授",
+    "entity_type": "Person",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Person"
+    }
+  },
+  {
+    "node_id": "e24",
+    "label": "OpenKG",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e25",
+    "label": "维基百科中文",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e26",
+    "label": "百度百科",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e27",
+    "label": "政府公开数据",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e28",
+    "label": "学术论文库",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e29",
+    "label": "新闻媒体语料",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e30",
+    "label": "国家图书馆",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e31",
+    "label": "北京市海淀区",
+    "entity_type": "Location",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Location"
+    }
+  },
+  {
+    "node_id": "e32",
+    "label": "人工智能产业联盟",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e33",
+    "label": "杭州市未来科技城",
+    "entity_type": "Location",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Location"
+    }
+  },
+  {
+    "node_id": "e34",
+    "label": "协和医院",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e35",
+    "label": "阿里云",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e36",
+    "label": "中国工商银行",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e37",
+    "label": "教育部教育技术与资源发展中心",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e38",
+    "label": "Wikidata",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e39",
+    "label": "德国马克斯·普朗克信息学研究所",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e40",
+    "label": "米勒教授",
+    "entity_type": "Person",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [
+          147,
+          87,
+          850,
+          155
+        ],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Person"
+    }
+  }
+]

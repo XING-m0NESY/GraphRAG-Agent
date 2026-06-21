@@ -1,0 +1,11 @@
+# Isolated virtual environment for this component (created with `uv venv`).
+.venv/
+
+# Contains a real API key once filled in.
+.env
+
+# Per-run artifacts.
+output/
+
+__pycache__/
+*.pyc

@@ -1,0 +1,71 @@
+INFO:     Will watch for changes in these directories: ['C:\\GraphRAG-Agent\\backend']
+C:\GraphRAG-Agent\backend\.venv\Lib\site-packages\jieba\_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     Started reloader process [15216] using WatchFiles
+C:\GraphRAG-Agent\backend\.venv\Lib\site-packages\jieba\_compat.py:18: UserWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html. The pkg_resources package is slated for removal as early as 2025-11-30. Refrain from using this package or pin to Setuptools<81.
+  import pkg_resources
+INFO:     Started server process [13088]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+[startup] Auto-registered 18 KG(s) from output directory
+INFO:     127.0.0.1:58038 - "GET /api/v1/kg?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58039 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58040 - "GET /api/v1/index/jobs?page_size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58042 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58041 - "GET /api/v1/kg?page_size=1 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58043 - "GET /api/v1/index/jobs?page_size=5 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49998 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51704 - "GET /api/v1/system/health HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49660 - "GET /api/v1/kg?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63296 - "GET /api/v1/kg?page=1&page_size=20 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54174 - "POST /api/v1/documents/upload HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50924 - "POST /api/v1/index/jobs HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51994 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61896 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54559 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57485 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58340 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60323 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62405 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49891 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51892 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56808 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60112 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55274 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64966 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:57817 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49517 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:49675 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61907 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62579 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:55197 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:62112 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+INFO:     127.0.0.1:50462 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|¨€¨€¨€¨€¨€¨€¨€¨€¨€¨€| 199/199 [00:00<00:00, 5591.51it/s]
+INFO:     127.0.0.1:52833 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63644 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:56156 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54002 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+Building prefix dict from the default dictionary ...
+Loading model from cache C:\Users\Îâ×ÚÐË\AppData\Local\Temp\jieba.cache
+Loading model cost 0.605 seconds.
+Prefix dict has been built successfully.
+INFO:     127.0.0.1:60005 - "GET /api/v1/index/jobs/job_1f7e708f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64998 - "GET /api/v1/kg/kg_20260620_111520_590e/nodes?page_size=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63492 - "GET /api/v1/kg/kg_20260620_111520_590e/edges?page_size=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60639 - "GET /api/v1/kg/kg_20260620_111520_590e/nodes?page_size=500 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:60329 - "GET /api/v1/kg/kg_20260620_111520_590e/edges?page_size=1000 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63419 - "GET /api/v1/kg?page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61485 - "GET /api/v1/kg?page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59054 - "POST /api/v1/qa/sessions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:51012 - "POST /api/v1/qa/sessions/sess_a3093313/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:63422 - "POST /api/v1/qa/sessions HTTP/1.1" 200 OK
+INFO:     127.0.0.1:52732 - "POST /api/v1/qa/sessions/sess_92598389/ask HTTP/1.1" 200 OK
+INFO:     127.0.0.1:61368 - "GET /api/v1/kg?page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:53450 - "GET /api/v1/kg?page_size=50 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:64471 - "GET /api/v1/rag/kg_20260620_111520_590e/chunks?page=1&page_size=10&keyword= HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59720 - "POST /api/v1/rag/kg_20260620_111520_590e/retrieve HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58482 - "GET /api/v1/index/jobs?page=1&page_size=15 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:58978 - "GET /api/v1/index/jobs?page=1&page_size=15 HTTP/1.1" 200 OK

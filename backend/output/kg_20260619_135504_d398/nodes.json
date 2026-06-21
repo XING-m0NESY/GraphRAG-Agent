@@ -1,0 +1,272 @@
+[
+  {
+    "node_id": "1",
+    "label": "Liaoning Normal University",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "2",
+    "label": "人工智能结课报告",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "3",
+    "label": "基于 Java 实现 KMeans 聚类算法",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "4",
+    "label": "计算机科学与技术",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "5",
+    "label": "应用4班",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "6",
+    "label": "202421011753",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "7",
+    "label": "吴宗兴",
+    "entity_type": "Person",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Person"
+    }
+  },
+  {
+    "node_id": "8",
+    "label": "2026 年 6 月 1 日",
+    "entity_type": "Event",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Event"
+    }
+  },
+  {
+    "node_id": "9",
+    "label": "Java",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "10",
+    "label": "JDK 1.8",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "11",
+    "label": "IDEA",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "12",
+    "label": "Eclipse",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "13",
+    "label": "KMeans",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "14",
+    "label": "Point",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "15",
+    "label": "KMeans",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  }
+]

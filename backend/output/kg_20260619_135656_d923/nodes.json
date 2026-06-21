@@ -1,0 +1,164 @@
+[
+  {
+    "node_id": "e1",
+    "label": "CMOS 时间和日期",
+    "entity_type": "Event",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Event"
+    }
+  },
+  {
+    "node_id": "e2",
+    "label": "CMOS",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e3",
+    "label": "RTC",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e4",
+    "label": "BCD",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e5",
+    "label": "DOS",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e6",
+    "label": "英文打字练习软件",
+    "entity_type": "Event",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Event"
+    }
+  },
+  {
+    "node_id": "e7",
+    "label": "照打",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e8",
+    "label": "覆盖打",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e9",
+    "label": "名次显示",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  }
+]

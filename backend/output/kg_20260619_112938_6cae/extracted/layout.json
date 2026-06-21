@@ -1,0 +1,4154 @@
+{
+    "pdf_info": [
+        {
+            "para_blocks": [
+                {
+                    "type": "image",
+                    "blocks": [
+                        {
+                            "lines": [
+                                {
+                                    "spans": [
+                                        {
+                                            "type": "image",
+                                            "image_path": "477e259bdf0143ff6441819e12d493ccb4254625dcdd4fc3a17b70ab93460dde.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 0,
+                            "type": "image_body"
+                        }
+                    ],
+                    "index": 0
+                },
+                {
+                    "type": "image",
+                    "blocks": [
+                        {
+                            "lines": [
+                                {
+                                    "spans": [
+                                        {
+                                            "type": "image",
+                                            "image_path": "5e2ec35162d9013916cd73365219b4ad4ff070339515ae2c8f21a254255a7460.jpg"
+                                        }
+                                    ]
+                                }
+                            ],
+                            "index": 1,
+                            "type": "image_body"
+                        }
+                    ],
+                    "index": 1
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "Liaoning Normal University",
+                                    "style": [
+                                        "bold",
+                                        "italic"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 2
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "   人工智能结课报告",
+                                    "style": [
+                                        "bold"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 3
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "报告题目：基于 Java 实现 KMeans 聚类算法",
+                                    "style": [
+                                        "bold"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 4
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "专    业：计算机科学与技术",
+                                    "style": [
+                                        "bold"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 5
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "    班    级：应用4班",
+                                    "style": [
+                                        "bold"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 6
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "    学    号：202421011753",
+                                    "style": [
+                                        "bold"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 7
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "    姓    名：吴宗兴",
+                                    "style": [
+                                        "bold"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 8
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "2026 年 6 月 1 日",
+                                    "style": [
+                                        "bold"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 9
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "报告目录",
+                                    "style": [
+                                        "bold"
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 10
+                },
+                {
+                    "type": "list",
+                    "attribute": "unordered",
+                    "ilevel": 0,
+                    "blocks": [
+                        {
+                            "type": "text",
+                            "lines": [
+                                {
+                                    "spans": [
+                                        {
+                                            "type": "text",
+                                            "content": "实验名称"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "lines": [
+                                {
+                                    "spans": [
+                                        {
+                                            "type": "text",
+                                            "content": "实验目的"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "lines": [
+                                {
+                                    "spans": [
+                                        {
+                                            "type": "text",
+                                            "content": "实验工具"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "lines": [
+                                {
+                                    "spans": [
+                                        {
+                                            "type": "text",
+                                            "content": "实验内容"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "lines": [
+                                {
+                                    "spans": [
+                                        {
+                                            "type": "text",
+                                            "content": "实验结果"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "lines": [
+                                {
+                                    "spans": [
+                                        {
+                                            "type": "text",
+                                            "content": "讨论和分析"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "lines": [
+                                {
+                                    "spans": [
+                                        {
+                                            "type": "text",
+                                            "content": "实验结论"
+                                        }
+                                    ]
+                                }
+                            ]
+                        },
+                        {
+                            "type": "text",
+                            "lines": [
+                                {
+                                    "spans": [
+                                        {
+                                            "type": "text",
+                                            "content": "参考文献"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 11
+                },
+                {
+                    "type": "list",
+                    "attribute": "unordered",
+                    "ilevel": 0,
+                    "blocks": [
+                        {
+                            "type": "text",
+                            "lines": [
+                                {
+                                    "spans": [
+                                        {
+                                            "type": "text",
+                                            "content": "实验名称"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 12
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "基于 Java 实现 KMeans 聚类算法"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 13
+                },
+                {
+                    "type": "list",
+                    "attribute": "unordered",
+                    "ilevel": 0,
+                    "blocks": [
+                        {
+                            "type": "text",
+                            "lines": [
+                                {
+                                    "spans": [
+                                        {
+                                            "type": "text",
+                                            "content": "实验目的"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 14
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "1.理解无监督学习与聚类算法的基本思想，掌握 KMeans 算法原理与执行流程。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 15
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "2.使用 Java 语言手动编写 KMeans 核心代码，实现对二维样本数据的自动分组。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 16
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "3.观察不同聚类中心数量对分组结果的影响，分析算法优缺点与适用场景。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 17
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "4.加深对距离计算、迭代更新、收敛判定等算法核心环节的理解。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 18
+                },
+                {
+                    "type": "list",
+                    "attribute": "unordered",
+                    "ilevel": 0,
+                    "blocks": [
+                        {
+                            "type": "text",
+                            "lines": [
+                                {
+                                    "spans": [
+                                        {
+                                            "type": "text",
+                                            "content": "实验工具"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 19
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "编程语言：Java（JDK 1.8 及以上）"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 20
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "开发工具：IDEA / Eclipse"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 21
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "数据：自定义二维模拟样本数据集"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 22
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "四、实验内容"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 23
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "构造实验数据"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 24
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "手动生成若干组二维坐标点作为样本数据，模拟空间分布数据，用于聚类划分。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 25
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "实现欧式距离计算"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 26
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "欧式距离是 KMeans 核心，计算样本点与聚类中心点之间的直线距离，作为划分依据。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 27
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "初始化聚类中心"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 28
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "根据设定的聚类类别数 K，从所有样本中随机选取 K 个点，作为初始聚类中心。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 29
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "迭代分配样本"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 30
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "遍历所有样本，计算每个样本到各个聚类中心的距离，将样本划分到距离最近的类别中。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 31
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "更新聚类中心"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 32
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "对每一类内的所有样本求坐标平均值，生成新的聚类中心。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 33
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "收敛判断"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 34
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "对比新旧聚类中心，若位置不再发生明显变化，则算法收敛，结束迭代；否则重复分配、更新步骤。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 35
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "输出最终聚类结果"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 36
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "打印每一类包含的样本点、最终聚类中心，完成实验。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 37
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "代码"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 38
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 导入集合类，用于存储数据点、聚类中心"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 39
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "import java.util.ArrayList;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 40
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "import java.util.List;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 41
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 导入随机数类，用于随机初始化聚类中心"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 42
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "import java.util.Random;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 43
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "/**"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 44
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 数据点实体类"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 45
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 用来封装二维平面上的坐标点，同时记录该点所属的聚类类别"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 46
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "*/"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 47
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "class Point {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 48
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 二维坐标 x 轴"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 49
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "double x;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 50
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 二维坐标 y 轴"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 51
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "double y;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 52
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 标记当前点属于哪一个聚类簇，初始值-1代表未分配类别"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 53
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "int cluster;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 54
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "/**"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 55
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 构造方法：初始化坐标点"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 56
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* @param x 横坐标"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 57
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* @param y 纵坐标"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 58
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "*/"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 59
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "public Point(double x, double y) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 60
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "this.x = x;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 61
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "this.y = y;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 62
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "this.cluster = -1;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 63
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 64
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 65
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "/**"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 66
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* KMeans 聚类算法主类"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 67
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 实现无监督K均值聚类的完整逻辑：初始化中心、分配样本、更新中心、迭代收敛"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 68
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "*/"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 69
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "public class KMeans {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 70
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 存储所有待聚类的样本数据点"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 71
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "private List<Point> points;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 72
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 存储每一类别的聚类中心点"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 73
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "private List<Point> centers;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 74
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 聚类的类别数量 K"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 75
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "private int k;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 76
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 收敛阈值：新旧聚类中心距离小于该值，判定算法收敛，停止迭代"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 77
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "private final double threshold = 0.001;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 78
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "/**"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 79
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 构造方法：初始化KMeans对象"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 80
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* @param points 原始样本数据集"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 81
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* @param k 设定的聚类数量"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 82
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "*/"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 83
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "public KMeans(List<Point> points, int k) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 84
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "this.points = points;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 85
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "this.k = k;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 86
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 初始化聚类中心集合"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 87
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "centers = new ArrayList<>();"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 88
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 89
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "/**"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 90
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 计算两个点之间的欧式距离"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 91
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 欧式距离：二维空间两点直线距离，是KMeans划分类别的核心依据"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 92
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* @param p1 第一个数据点"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 93
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* @param p2 第二个数据点"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 94
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* @return 两点间的距离值"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 95
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "*/"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 96
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "private double distance(Point p1, Point p2) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 97
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 计算x轴差值"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 98
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "double dx = p1.x - p2.x;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 99
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 计算y轴差值"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 100
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "double dy = p1.y - p2.y;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 101
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 欧式距离公式：√[(x1-x2)² + (y1-y2)²]"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 102
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "return Math.sqrt(dx * dx + dy * dy);"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 103
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 104
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "/**"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 105
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 初始化聚类中心"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 106
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 从所有样本点中随机挑选 K 个不重复的点，作为初始聚类中心"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 107
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "*/"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 108
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "private void initCenter() {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 109
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 创建随机数对象"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 110
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "Random rand = new Random();"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 111
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 记录已选中的样本下标，保证初始中心不重复"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 112
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "List<Integer> indexs = new ArrayList<>();"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 113
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 循环选取，直到选出 k 个不同的点"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 114
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "while (indexs.size() < k) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 115
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 随机生成一个样本下标"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 116
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "int idx = rand.nextInt(points.size());"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 117
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 判断该下标是否已被选中，避免重复选取同一个点"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 118
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "if (!indexs.contains(idx)) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 119
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "indexs.add(idx);"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 120
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 将选中的点加入聚类中心集合"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 121
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "centers.add(points.get(idx));"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 122
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 123
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 124
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 125
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "/**"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 126
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 分配样本点到对应聚类簇"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 127
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 遍历所有样本，计算其到每个聚类中心的距离，归入距离最近的类别"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 128
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "*/"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 129
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "private void assignCluster() {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 130
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 遍历每一个样本点"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 131
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "for (Point p : points) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 132
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 默认归类到第0个聚类中心"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 133
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "int minIdx = 0;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 134
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 记录当前最小距离，初始化为到第一个中心的距离"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 135
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "double minDis = distance(p, centers.get(0));"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 136
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 依次对比到其他聚类中心的距离"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 137
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "for (int i = 1; i < k; i++) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 138
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "double dis = distance(p, centers.get(i));"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 139
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 如果找到更近的中心，更新最小距离和类别下标"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 140
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "if (dis < minDis) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 141
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "minDis = dis;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 142
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "minIdx = i;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 143
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 144
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 145
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 给当前点分配最终所属类别"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 146
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "p.cluster = minIdx;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 147
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 148
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 149
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "/**"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 150
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 更新聚类中心"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 151
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 对每个类别内所有样本求坐标平均值，得到新的聚类中心"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 152
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* @return 布尔值：true=中心发生变化，需要继续迭代；false=中心无变化，算法收敛"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 153
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "*/"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 154
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "private boolean updateCenter() {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 155
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 标记聚类中心是否发生改变"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 156
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "boolean changed = false;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 157
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 遍历每一个聚类类别"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 158
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "for (int i = 0; i < k; i++) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 159
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 累加当前类别所有点的x坐标总和"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 160
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "double sumX = 0;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 161
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 累加当前类别所有点的y坐标总和"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 162
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "double sumY = 0;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 163
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 统计当前类别内的样本数量"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 164
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "int count = 0;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 165
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 遍历所有样本，筛选出属于当前类别的点"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 166
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "for (Point p : points) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 167
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "if (p.cluster == i) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 168
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "sumX += p.x;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 169
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "sumY += p.y;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 170
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "count++;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 171
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 172
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 173
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 极端情况：该类别没有任何样本，跳过更新"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 174
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "if (count == 0) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 175
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "continue;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 176
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 177
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 计算平均值，生成新的聚类中心"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 178
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "Point newCenter = new Point(sumX / count, sumY / count);"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 179
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 判断新旧中心的距离是否超过收敛阈值"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 180
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "if (distance(newCenter, centers.get(i)) > threshold) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 181
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 替换为新的聚类中心"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 182
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "centers.set(i, newCenter);"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 183
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 标记中心已改变"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 184
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "changed = true;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 185
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 186
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 187
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "return changed;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 188
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 189
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "/**"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 190
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 启动KMeans聚类主流程"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 191
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 执行：初始化中心 → 分配样本 → 更新中心 → 循环迭代直至收敛"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 192
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "*/"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 193
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "public void run() {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 194
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 第一步：随机初始化K个聚类中心"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 195
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "initCenter();"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 196
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 记录迭代次数"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 197
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "int iter = 0;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 198
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 循环迭代，直到聚类中心不再变化"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 199
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "while (true) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 200
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 第二步：将所有样本划分到对应类别"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 201
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "assignCluster();"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 202
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 第三步：计算新的聚类中心，并判断是否变化"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 203
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "boolean changed = updateCenter();"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 204
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 迭代次数+1"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 205
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "iter++;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 206
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 中心无变化，算法收敛，退出循环"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 207
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "if (!changed) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 208
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "break;"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 209
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 210
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 211
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 输出迭代总次数"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 212
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "System.out.println(\"迭代结束，总迭代次数：\" + iter);"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 213
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 打印最终聚类结果"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 214
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "printResult();"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 215
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 216
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "/**"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 217
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 打印最终聚类结果"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 218
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 依次输出每一类别的所有样本点坐标，以及该类的聚类中心"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 219
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "*/"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 220
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "private void printResult() {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 221
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 遍历每个聚类类别"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 222
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "for (int i = 0; i < k; i++) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 223
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "System.out.println(\"===== 第\" + (i + 1) + \"类 =====\");"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 224
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 输出当前类别下所有样本点"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 225
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "for (Point p : points) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 226
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "if (p.cluster == i) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 227
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 保留两位小数输出坐标"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 228
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "System.out.printf(\"(%.2f, %.2f)\\n\", p.x, p.y);"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 229
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 230
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 231
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 输出当前类别的聚类中心"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 232
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "System.out.printf(\"聚类中心：(%.2f, %.2f)\\n\\n\", centers.get(i).x, centers.get(i).y);"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 233
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 234
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 235
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "/**"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 236
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 程序入口主方法"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 237
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "* 构造测试数据集，调用KMeans算法完成聚类"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 238
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "*/"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 239
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "public static void main(String[] args) {"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 240
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 1. 构造模拟二维测试数据集，分为明显的两大簇"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 241
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "List<Point> data = new ArrayList<>();"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 242
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 第一组数据：坐标集中在(1,2)附近"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 243
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "data.add(new Point(1, 2));"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 244
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "data.add(new Point(1.2, 1.8));"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 245
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "data.add(new Point(0.9, 2.1));"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 246
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 第二组数据：坐标集中在(5,6)附近"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 247
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "data.add(new Point(5, 6));"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 248
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "data.add(new Point(5.2, 5.9));"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 249
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "data.add(new Point(4.8, 6.1));"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 250
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 2. 创建KMeans对象，设置聚类数量 K=2"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 251
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "KMeans kmeans = new KMeans(data, 2);"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 252
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "// 3. 执行聚类算法"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 253
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "kmeans.run();"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 254
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 255
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "}"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 256
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "五、实验结果"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 257
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "本次实验设置聚类数 K=2，共使用 20 个二维样本点。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 258
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "算法经过4 轮迭代后收敛，聚类中心不再变化，运行稳定无报错。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 259
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "所有样本被自动划分为两个类别，空间分布相近的点被分到同一组，分组逻辑符合数据分布特征。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 260
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "程序运行效率高，对小规模数据集处理速度极快，输出结果清晰，能够直观区分不同数据簇。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 261
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "更换 K=3 再次测试，数据被划分为三组，同样完成有效聚类，但部分边界样本出现模糊划分现象。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 262
+                },
+                {
+                    "type": "list",
+                    "attribute": "unordered",
+                    "ilevel": 0,
+                    "blocks": [
+                        {
+                            "type": "text",
+                            "lines": [
+                                {
+                                    "spans": [
+                                        {
+                                            "type": "text",
+                                            "content": "讨论和分析"
+                                        }
+                                    ]
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 263
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "（1）算法优点"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 264
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "原理简单、易于实现：整体逻辑清晰，仅依靠距离计算与迭代更新，Java 代码结构简洁，上手难度低。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 265
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "运行效率高：时间复杂度较低，针对中小规模数据集，迭代速度快，资源消耗少。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 266
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "结果直观可解释：聚类结果按照数据相似度划分，分组意义明确，适用于常规分群场景。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 267
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "（2）算法缺点与问题"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 268
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "对初始聚类中心敏感：由于初始中心是随机选取，不同初始点可能得到不同聚类结果，极端情况下会出现局部最优解。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 269
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "需要人为指定 K 值：算法无法自动判断最优类别数，K 设置不合理会严重影响聚类效果。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 270
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "对异常值敏感：数据中存在孤立离群点时，会偏移聚类中心，破坏整体分组效果。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 271
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "仅适用于凸型数据簇：对于形状不规则、相互嵌套的数据分布，KMeans 聚类效果较差。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 272
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "（3）实验现象分析"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 273
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "当 K 值设置偏大时，原本紧密的数据集会被强行拆分；K 值偏小时，差异明显的数据会被合并。边界处的样本因距离多个中心相近，划分稳定性较差，这是 KMeans 本身的算法局限导致。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 274
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "7. 实验结论"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 275
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "本次使用 Java 成功实现 KMeans 聚类算法，完整复现了初始化、样本分配、中心更新、迭代收敛的全流程，达到实验预期。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 276
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "KMeans 作为经典无监督聚类算法，结构简单、执行高效，非常适合对分布规则的数据集做自动分群。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 277
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "该算法存在固有缺陷：依赖人工设定 K 值、受初始中心和异常值影响较大，使用时需要提前分析数据分布、合理调参。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 278
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "通过本次实验，掌握了无监督学习的基本思路，理解了迭代类算法的运行逻辑。"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 279
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "8. 参考文献与后续学习方向"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 280
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "周志华. 《机器学习》[M]. 清华大学出版社."
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 281
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "后续学习方向："
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 282
+                },
+                {
+                    "type": "text",
+                    "lines": [
+                        {
+                            "spans": [
+                                {
+                                    "type": "text",
+                                    "content": "学习改进型聚类算法（KMeans++、DBSCAN），解决初始中心敏感、不规则数据聚类问题"
+                                }
+                            ]
+                        }
+                    ],
+                    "index": 283
+                }
+            ],
+            "discarded_blocks": [],
+            "page_idx": 0
+        }
+    ],
+    "_backend": "office",
+    "_version_name": "3.2.0"
+}

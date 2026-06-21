@@ -1,0 +1,11 @@
+# Isolated virtual environment for this component (created with `uv venv`).
+.venv/
+
+# May contain real API keys once filled in for live functional testing.
+.env
+
+__pycache__/
+*.pyc
+.pytest_cache/
+test_output/
+output/

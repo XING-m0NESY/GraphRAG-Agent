@@ -1,0 +1,257 @@
+[
+  {
+    "edge_id": "e2__学习__e1__0",
+    "source_node_id": "e2",
+    "source_label": "我",
+    "relation": "学习",
+    "target_node_id": "e1",
+    "target_label": "8086汇编语言课程",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e2__此前认知停留在__e3__1",
+    "source_node_id": "e2",
+    "source_label": "我",
+    "relation": "此前认知停留在",
+    "target_node_id": "e3",
+    "target_label": "高级语言",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e2__通过课程读懂__e4__2",
+    "source_node_id": "e2",
+    "source_label": "我",
+    "relation": "通过课程读懂",
+    "target_node_id": "e4",
+    "target_label": "计算机底层运行逻辑",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e1__包含概念__e5__3",
+    "source_node_id": "e1",
+    "source_label": "8086汇编语言课程",
+    "relation": "包含概念",
+    "target_node_id": "e5",
+    "target_label": "寄存器",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e1__包含概念__e6__4",
+    "source_node_id": "e1",
+    "source_label": "8086汇编语言课程",
+    "relation": "包含概念",
+    "target_node_id": "e6",
+    "target_label": "内存地址",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e1__包含概念__e7__5",
+    "source_node_id": "e1",
+    "source_label": "8086汇编语言课程",
+    "relation": "包含概念",
+    "target_node_id": "e7",
+    "target_label": "分段寻址",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e2__完成__e8__6",
+    "source_node_id": "e2",
+    "source_label": "我",
+    "relation": "完成",
+    "target_node_id": "e8",
+    "target_label": "八个综合实验",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e8__包含项目__e9__7",
+    "source_node_id": "e8",
+    "source_label": "八个综合实验",
+    "relation": "包含项目",
+    "target_node_id": "e9",
+    "target_label": "进制转换",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e8__包含项目__e10__8",
+    "source_node_id": "e8",
+    "source_label": "八个综合实验",
+    "relation": "包含项目",
+    "target_node_id": "e10",
+    "target_label": "计算器程序",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e8__包含项目__e11__9",
+    "source_node_id": "e8",
+    "source_label": "八个综合实验",
+    "relation": "包含项目",
+    "target_node_id": "e11",
+    "target_label": "打字练习",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e8__包含项目__e12__10",
+    "source_node_id": "e8",
+    "source_label": "八个综合实验",
+    "relation": "包含项目",
+    "target_node_id": "e12",
+    "target_label": "图形动画",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e8__包含项目__e13__11",
+    "source_node_id": "e8",
+    "source_label": "八个综合实验",
+    "relation": "包含项目",
+    "target_node_id": "e13",
+    "target_label": "磁盘操作",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e2__掌握__e14__12",
+    "source_node_id": "e2",
+    "source_label": "我",
+    "relation": "掌握",
+    "target_node_id": "e14",
+    "target_label": "模块化编程思路",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e2__理解重要性__e15__13",
+    "source_node_id": "e2",
+    "source_label": "我",
+    "relation": "理解重要性",
+    "target_node_id": "e15",
+    "target_label": "数据缓存",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e2__理解重要性__e16__14",
+    "source_node_id": "e2",
+    "source_label": "我",
+    "relation": "理解重要性",
+    "target_node_id": "e16",
+    "target_label": "现场保护",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  }
+]

@@ -1,0 +1,1158 @@
+[
+    [
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/e12a4ee38f3ddaa05862a5a508567902f2b2f5398c9359beb044fea51af3c556.jpg"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "table",
+            "content": {
+                "table_caption": [],
+                "html": "<table><tr><td colspan=\"2\"><p>吴宗兴</p></td></tr><tr><td><p>年龄：20</p></td><td><p>电话：15734140907</p></td></tr><tr><td><p>毕业时间：2028.07</p></td><td><p>邮箱：1712066248@qq.com</p></td></tr><tr><td><p>政治面貌：共青团员</p></td><td><p>微信:  Xing-060508</p></td></tr></table>",
+                "table_type": "complex_table",
+                "table_nest_level": 1
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "意向岗位",
+                        "style": [
+                            "bold"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/0b7402a9ed22634f78ae8a3ca4929c7d4b273ea49c6749fef4908837efecb217.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/9829bd2568b6723a9fa21eec34cbb07a77091521cccd9721e4b387888ec39081.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/8cb7c75dee13b6aa1ec494d41aae0a205cd9ec010855ae4f0b8bf76c6f9c07da.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "大模型应用开发实习生"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "教育经历",
+                        "style": [
+                            "bold"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/85ddcec11b26032418f87b7e7285045e8a50251b99a946918a4252d9a934a8e5.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/9829bd2568b6723a9fa21eec34cbb07a77091521cccd9721e4b387888ec39081.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/8cb7c75dee13b6aa1ec494d41aae0a205cd9ec010855ae4f0b8bf76c6f9c07da.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "2024.9-至今\t辽宁师范大学",
+                        "style": [
+                            "bold"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "计算机科学与技术 | 本科"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "主修课程：数据结构、数据库原理及操作、计算机网络、Python 程序设计、线性代数、概率论,专业基础扎实。"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "相关技能",
+                        "style": [
+                            "bold"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/1c7a0b25cf4f53f8bc01e5a92e243bed5ea7348b23ba806d1e05aeaa921543d4.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/9829bd2568b6723a9fa21eec34cbb07a77091521cccd9721e4b387888ec39081.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/8cb7c75dee13b6aa1ec494d41aae0a205cd9ec010855ae4f0b8bf76c6f9c07da.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "编程语言 ",
+                        "style": [
+                            "bold"
+                        ]
+                    },
+                    {
+                        "type": "text",
+                        "content": "：熟练掌握 Python、Java、SQL，可独立完成业务逻辑开发工作。"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "大模型开发框架 ",
+                        "style": [
+                            "bold"
+                        ]
+                    },
+                    {
+                        "type": "text",
+                        "content": "：熟练使用 LangChain、LangGraph、Dify 等工具构建 RAG、Agent 等大模型应用工作流，掌握 Milvus等向量数据库的部署与使用，了解 n8n 跨系统自动化。"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "后端开发能力 ",
+                        "style": [
+                            "bold"
+                        ]
+                    },
+                    {
+                        "type": "text",
+                        "content": "：熟悉 FastAPI、SpringBoot 后端框架，可独立完成大模型应用接口开发。"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "效果评估能力 ",
+                        "style": [
+                            "bold"
+                        ]
+                    },
+                    {
+                        "type": "text",
+                        "content": "：精通文本分块、相似度检索策略，可独立设计RAG效果评估流程，包括召回率、命中率、答案质量等多维度指标。"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "其他技能 ",
+                        "style": [
+                            "bold"
+                        ]
+                    },
+                    {
+                        "type": "text",
+                        "content": "：了解 LoRA、量化等轻量级微调方法，熟悉 PyCharm、Git、Postman、Jupyter、IDEA 等开发工具的使用。"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "项目经历",
+                        "style": [
+                            "bold"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/ca9b39cf2c6aa09318bc2b7d8d34aa557978ceeed7bcae03de09465cacea63ef.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/9829bd2568b6723a9fa21eec34cbb07a77091521cccd9721e4b387888ec39081.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/8cb7c75dee13b6aa1ec494d41aae0a205cd9ec010855ae4f0b8bf76c6f9c07da.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "2026.02-2026.03\t                                       企业级 GraphRAG 本地多模态知识库构建",
+                        "style": [
+                            "bold"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "项目背景",
+                        "style": [
+                            "bold"
+                        ]
+                    },
+                    {
+                        "type": "text",
+                        "content": "："
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "面向企业多模态知识管理场景，同时落地"
+                    },
+                    {
+                        "type": "text",
+                        "content": "游戏饰品购买业务",
+                        "style": [
+                            "bold"
+                        ]
+                    },
+                    {
+                        "type": "text",
+                        "content": "场景，针对游戏饰品交易规则文档、用户咨询记录、CSV交易流水、社区攻略等多源异构文档在传统检索中存在解析效果不稳定、召回率偏低、结构化与非结构化数据割裂等问题，参与构建基于 "
+                    },
+                    {
+                        "type": "text",
+                        "content": "Neo4j 结构化检索 + Microsoft GraphRAG 非结构化检索 ",
+                        "style": [
+                            "bold"
+                        ]
+                    },
+                    {
+                        "type": "text",
+                        "content": "的混合知识库系统，提升企业知识问答的准确性与响应效率，支持游戏饰品购买业务的智能咨询与交易辅助。"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "核心职责",
+                        "style": [
+                            "bold"
+                        ]
+                    },
+                    {
+                        "type": "text",
+                        "content": "："
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "负责多模态文档预处理、GraphRAG 索引链路优化、知识图谱入库及混合检索效果评估，参与文档解析服务的工程化落地，支持游戏饰品交易场景下的用户咨询理解。"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "功能开发",
+                        "style": [
+                            "bold"
+                        ]
+                    },
+                    {
+                        "type": "text",
+                        "content": "："
+                    }
+                ]
+            }
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "text_list",
+                "attribute": "unordered",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "基于"
+                            },
+                            {
+                                "type": "text",
+                                "content": "Microsoft GraphRAG",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": " 进行二次开发，针对 CSV 交易流水、PDF 交易规则等数据设计差异化预处理与切分策略，重点优化评论、客服记录等半结构化文本在切分阶段的语义完整性，减少 chunk 截断带来的信息丢失问题，提升实体关系抽取质量。"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "结合 "
+                            },
+                            {
+                                "type": "text",
+                                "content": "Auto Prompt Tuning ",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": "对实体、关系、社区报告等提示模板进行垂直场景适配，增强知识抽取链路对业务实体类型（如饰品、交易规则、用户、平台政策）的识别能力，使实体、关系和社区报告的生成效果稳定提升至项目可用水平，其中游戏饰品购买业务中对应结果为准确率提升至 "
+                            },
+                            {
+                                "type": "text",
+                                "content": "80%+",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": "。"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "基于 "
+                            },
+                            {
+                                "type": "text",
+                                "content": "LitServe + MinerU",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": " 搭建多 GPU 并行解析服务，支持对复杂 PDF 中表格、公式、图片等内容进行高质量解析，并通过服务化封装将 PDF 解析能力与 GraphRAG 主工程解耦，解析效率较原方案提升 "
+                            },
+                            {
+                                "type": "text",
+                                "content": "5倍以上",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": "。"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "参与设计 "
+                            },
+                            {
+                                "type": "text",
+                                "content": "结构化图谱检索 + 非结构化 GraphRAG 检索",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": " 的混合检索方案：结构化数据通过 Neo4j 图谱查询链路处理，非结构化数据通过 GraphRAG local 和 global search 进行补充召回，并结合查询意图完成路由分发，兼顾检索效果与系统响应速度，支撑游戏饰品交易数据的高频更新需求，支撑游戏饰品购买业务的智能问答。"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "独立开发了异步多线程批量图谱写入工具，实现了从 parquet 格式到 Neo4j 的自动字段映射。通过优化"
+                            },
+                            {
+                                "type": "text",
+                                "content": "Batch Commit",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": "逻辑，成功实现 "
+                            },
+                            {
+                                "type": "text",
+                                "content": "100 万+ 节点与关系数据在 10 分钟内稳定入库",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": "，支撑了企业知识库的分钟级增量更新，满足游戏饰品交易数据的高频更新需求。"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "参与构建知识库效果评估流程，从召回命中、答案相关性、抽取准确率、知识更新时间等维度验证方案效果，把"
+                            },
+                            {
+                                "type": "text",
+                                "content": "变更感知",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": "从"
+                            },
+                            {
+                                "type": "text",
+                                "content": "人工盯公告",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": "改成"
+                            },
+                            {
+                                "type": "text",
+                                "content": "定时爬虫+内容指纹检测",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": "，变化后自动触发知识库更新，推动知识更新延迟从"
+                            },
+                            {
+                                "type": "text",
+                                "content": "小时级缩短到分钟级，",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": "保障游戏饰品购买业务中政策、规则变更的及时同步。"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "项目成果",
+                        "style": [
+                            "bold"
+                        ]
+                    },
+                    {
+                        "type": "text",
+                        "content": "："
+                    }
+                ]
+            }
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "text_list",
+                "attribute": "unordered",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "支持 PDF、CSV、Word、PPT 等多种格式文档的一键上传、解析与索引构建。"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "多模态文档解析效率提升 "
+                            },
+                            {
+                                "type": "text",
+                                "content": "5倍+",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": "，图谱入库能力达到 "
+                            },
+                            {
+                                "type": "text",
+                                "content": "100万+ 节点/关系 / 10分钟",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": "。"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "实体、关系及社区报告抽取效果提升明显，知识更新时间由"
+                            },
+                            {
+                                "type": "text",
+                                "content": "小时级优化到分钟级",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": "，满足企业知识库实时更新与查询需求。"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "2026.2-2026.4\t                               基于 Multi-Agent 架构的游戏饰品购买智能咨询系统开发",
+                        "style": [
+                            "bold"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "项目背景：",
+                        "style": [
+                            "bold"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "面向"
+                    },
+                    {
+                        "type": "text",
+                        "content": "游戏饰品购买",
+                        "style": [
+                            "bold"
+                        ]
+                    },
+                    {
+                        "type": "text",
+                        "content": "场景，传统客服系统在复杂意图识别、结构化订单查询与非结构化知识问答协同方面能力不足，饰品价格波动、交易规则多变、跨品类咨询复杂，大量问题依赖人工转接，影响客服效率与运营成本。参与构建基于"
+                    },
+                    {
+                        "type": "text",
+                        "content": " LangGraph + DeepSeek + Neo4j + GraphRAG + FastAPI ",
+                        "style": [
+                            "bold"
+                        ]
+                    },
+                    {
+                        "type": "text",
+                        "content": "的智能咨询系统，提升复杂咨询场景下的自动化处理能力。"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "核心职责：",
+                        "style": [
+                            "bold"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "负责多 Agent 工作流编排、混合意图路由、Text2Cypher 查询链路优化、统一接口封装及前后端联调。"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "功能开发",
+                        "style": [
+                            "bold"
+                        ]
+                    },
+                    {
+                        "type": "text",
+                        "content": "："
+                    }
+                ]
+            }
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "text_list",
+                "attribute": "unordered",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "基于 "
+                            },
+                            {
+                                "type": "text",
+                                "content": "LangGraph",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": " 构建多 Agent 协作工作流，覆盖闲聊、饰品咨询、售后退换、优惠活动、订单状态、多轮议价等核心场景；针对不同类型问题设计路由策略，提升复杂会话场景下的意图识别与任务分发稳定性。原始项目材料中对应为覆盖 "
+                            },
+                            {
+                                "type": "text",
+                                "content": "6 类复杂饰品交易场景",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": "。"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "参与设计 "
+                            },
+                            {
+                                "type": "text",
+                                "content": "结构化 + 非结构化混合知识治理链路",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": "：将饰品 SKU、卖家/买家、订单、价格策略等业务数据映射到 Neo4j 图谱，同时将评论区话术、售后记录、社区攻略等文本数据接入 GraphRAG，用于支持图谱查询与知识问答的协同处理。"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "预构建 "
+                            },
+                            {
+                                "type": "text",
+                                "content": "100+ 条 Cypher 查询模板",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": "，覆盖约 90% 高频饰品购买业务场景（如库存查询、价格校验、订单状态、限购规则、退款流程等），并结合大模型实现自然语言到 Cypher 的自动生成与纠错，增强复杂饰品查询语句的可用性与稳定性。"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "参与实现 Cypher 查询安全校验流程，对生成语句进行语法、关系方向、字段映射等多层校验，并通过异常重试与兜底模板机制提升图查询链路的稳定性，避免因饰品数据结构复杂导致的查询失败与服务抖动。"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "基于 "
+                            },
+                            {
+                                "type": "text",
+                                "content": "Redis",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": " 构建语义相似度缓存机制，对高频重复问题优先走缓存链路，减少重复推理开销；同时采用 "
+                            },
+                            {
+                                "type": "text",
+                                "content": "FastAPI + SSE",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": " 封装统一接口，支持流式响应，优化用户侧交互体验。文档中已包含语义缓存与 FastAPI/SSE 方案说明。"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "完成智能客服系统后端接口封装与前后端对接，支持饰品查询、订单下单、售后理赔、价格申诉等多类业务问答及统一服务调用。"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "项目成果： ",
+                        "style": [
+                            "bold"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "list",
+            "content": {
+                "list_type": "text_list",
+                "attribute": "unordered",
+                "list_items": [
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "完成百万级游戏饰品订单数据的图谱化支撑与实时可视化展示。"
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "100+ Cypher 模板覆盖 "
+                            },
+                            {
+                                "type": "text",
+                                "content": "90% 高频饰品购买业务场景。",
+                                "style": [
+                                    "bold"
+                                ]
+                            }
+                        ]
+                    },
+                    {
+                        "item_type": "text",
+                        "ilevel": 0,
+                        "prefix": "-",
+                        "item_content": [
+                            {
+                                "type": "text",
+                                "content": "系统上线后显著降低人工转接压力，项目材料显示"
+                            },
+                            {
+                                "type": "text",
+                                "content": "人力成本降低 60% 以上，饰品咨询平均处理时长缩短 40%+",
+                                "style": [
+                                    "bold"
+                                ]
+                            },
+                            {
+                                "type": "text",
+                                "content": "。"
+                            }
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "荣誉证书",
+                        "style": [
+                            "bold"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/240a3eceaf72b633c74886b35c9bec24df026164e475cda9937b1141d7f852cd.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/9829bd2568b6723a9fa21eec34cbb07a77091521cccd9721e4b387888ec39081.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/8cb7c75dee13b6aa1ec494d41aae0a205cd9ec010855ae4f0b8bf76c6f9c07da.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "大学英语4级、大学英语6级"
+                    }
+                ]
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "自我评价",
+                        "style": [
+                            "bold"
+                        ]
+                    }
+                ]
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/a8fe56b46400b3ca2434035a13e73571d4e45a8a0067cffb47a5862e86c6f111.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/9829bd2568b6723a9fa21eec34cbb07a77091521cccd9721e4b387888ec39081.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "image",
+            "content": {
+                "image_source": {
+                    "path": "images/8cb7c75dee13b6aa1ec494d41aae0a205cd9ec010855ae4f0b8bf76c6f9c07da.png"
+                },
+                "image_caption": []
+            }
+        },
+        {
+            "type": "paragraph",
+            "content": {
+                "paragraph_content": [
+                    {
+                        "type": "text",
+                        "content": "对大模型应用开发领域有浓厚兴趣,具备扎实的编程基础与完整的大模型项目实践经验,熟悉从需求分析、框架选型到部署上线的全流程。学习能力强,能快速掌握新的开发工具与技术框架,善于沟通协作,可快速融入团队承担开发任务,期望在实习中积累实战经验,为团队贡献价值。"
+                    }
+                ]
+            }
+        }
+    ]
+]

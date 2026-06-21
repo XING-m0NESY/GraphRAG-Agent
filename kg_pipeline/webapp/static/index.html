@@ -1,0 +1,274 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>BridgePipeline · PDF 知识图谱可视化</title>
+<!-- Served locally (not from a CDN) so the graph still renders on networks that
+     block third-party script domains -- see docs/bridge-pipeline-specification-v1.0.md. -->
+<script src="/static/vis-network.min.js"></script>
+<style>
+  :root { --accent: #2563eb; --ok: #16a34a; --err: #dc2626; --bg: #f8fafc; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif;
+         margin: 0; background: var(--bg); color: #1e293b; }
+  header { background: #fff; border-bottom: 1px solid #e2e8f0; padding: 16px 24px; }
+  header h1 { margin: 0; font-size: 18px; }
+  header p { margin: 4px 0 0; font-size: 13px; color: #64748b; }
+  main { padding: 20px 24px; display: grid; grid-template-columns: 380px 1fr; gap: 20px; }
+  .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; }
+  .card h2 { margin: 0 0 10px; font-size: 14px; color: #334155; }
+  #upload-form { display: flex; flex-direction: column; gap: 10px; }
+  #upload-form input[type=file] { font-size: 13px; }
+  button { background: var(--accent); color: #fff; border: none; border-radius: 6px;
+           padding: 8px 14px; font-size: 13px; cursor: pointer; }
+  button:disabled { background: #94a3b8; cursor: not-allowed; }
+  #stage-line { font-size: 13px; margin-top: 4px; }
+  #stage-line.ok { color: var(--ok); }
+  #stage-line.err { color: var(--err); }
+  .progress-bar { height: 6px; background: #e2e8f0; border-radius: 4px; overflow: hidden; margin-top: 6px; }
+  .progress-bar > div { height: 100%; background: var(--accent); width: 0%; transition: width .3s; }
+  #extraction-table { width: 100%; font-size: 12px; border-collapse: collapse; }
+  #extraction-table th, #extraction-table td { text-align: left; padding: 4px 6px; border-bottom: 1px solid #f1f5f9; }
+  #extraction-table th { color: #64748b; font-weight: 600; }
+  .badge { display: inline-block; padding: 1px 6px; border-radius: 10px; font-size: 11px; }
+  .badge.entity { background: #dbeafe; color: #1d4ed8; }
+  .badge.relationship { background: #fef3c7; color: #b45309; }
+  .badge.grounded-yes { background: #dcfce7; color: #15803d; }
+  .badge.grounded-no { background: #fee2e2; color: #b91c1c; }
+  #extraction-wrap { max-height: 420px; overflow-y: auto; }
+  #graph-card { min-height: 540px; display: flex; flex-direction: column; }
+  #graph { flex: 1; min-height: 480px; border: 1px solid #f1f5f9; border-radius: 6px; }
+  #graph-summary { font-size: 12px; color: #64748b; margin-top: 8px; }
+</style>
+</head>
+<body>
+
+<header>
+  <h1>BridgePipeline · PDF 知识图谱可视化</h1>
+  <p>上传 PDF → MinerU 解析 → LangExtract 抽取 → 知识图谱构建（遵循 docs/bridge-pipeline-specification-v1.0.md）</p>
+</header>
+
+<main>
+  <div>
+    <div class="card">
+      <h2>1. 上传 PDF</h2>
+      <form id="upload-form">
+        <input type="file" id="file-input" accept=".pdf" required>
+        <button type="submit" id="submit-btn">上传并解析</button>
+      </form>
+      <div id="stage-line">等待上传...</div>
+      <div class="progress-bar"><div id="progress-fill"></div></div>
+    </div>
+
+    <div class="card" style="margin-top:16px;">
+      <h2>2. 实时抽取结果</h2>
+      <div id="extraction-wrap">
+        <table id="extraction-table">
+          <thead><tr><th>类型</th><th>文本</th><th>属性</th><th>对齐</th></tr></thead>
+          <tbody id="extraction-body"></tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div class="card" id="graph-card">
+    <h2>3. 知识图谱</h2>
+    <div id="graph"></div>
+    <div id="graph-summary"></div>
+  </div>
+</main>
+
+<script>
+const form = document.getElementById("upload-form");
+const fileInput = document.getElementById("file-input");
+const submitBtn = document.getElementById("submit-btn");
+const stageLine = document.getElementById("stage-line");
+const progressFill = document.getElementById("progress-fill");
+const extractionBody = document.getElementById("extraction-body");
+const graphSummary = document.getElementById("graph-summary");
+
+const STAGE_LABELS = {
+  uploading: "正在接收文件",
+  mineru_parsing: "MinerU 解析中",
+  langextract_extracting: "LangExtract 抽取中",
+  building_graph: "构建知识图谱",
+  done: "完成",
+  error: "出错",
+};
+
+let network = null;
+
+function setStage(stage, detail, isError) {
+  const label = STAGE_LABELS[stage] || stage;
+  stageLine.textContent = detail ? `${label} - ${detail}` : label;
+  stageLine.className = isError ? "err" : (stage === "done" ? "ok" : "");
+}
+
+function setProgress(pct) {
+  progressFill.style.width = Math.max(0, Math.min(100, pct)) + "%";
+}
+
+function appendExtractionRow(payload) {
+  const tr = document.createElement("tr");
+  const cls = payload.extraction_class;
+  const groundedYes = !!payload.grounded;
+  tr.innerHTML = `
+    <td><span class="badge ${cls}">${cls}</span></td>
+    <td>${escapeHtml(payload.extraction_text)}</td>
+    <td>${escapeHtml(JSON.stringify(payload.attributes || {}))}</td>
+    <td><span class="badge ${groundedYes ? "grounded-yes" : "grounded-no"}">${groundedYes ? "已对齐" : "未对齐"}</span></td>
+  `;
+  extractionBody.appendChild(tr);
+  tr.scrollIntoView({ block: "nearest" });
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/[&<>"']/g, (c) => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;",
+  }[c]));
+}
+
+const ENTITY_COLORS = {
+  Person: "#fde68a", Organization: "#93c5fd", Location: "#86efac",
+  Amount: "#fca5a5", Date: "#c4b5fd",
+};
+
+function renderGraph(payload) {
+  if (typeof vis === "undefined") {
+    // vis-network.min.js failed to load (network/CSP/extension blocked it).
+    // Fail loudly instead of leaving the panel silently blank.
+    document.getElementById("graph").innerHTML =
+      '<div style="padding:16px;color:#b91c1c;font-size:13px;">' +
+      '图谱渲染库 (vis-network.min.js) 未加载成功，无法绘制图谱。' +
+      '抽取数据本身是完整的，可在下方“实时抽取结果”或 output/ 目录的 ' +
+      'nodes.json / edges.json 中查看。</div>';
+    graphSummary.textContent = `节点: ${payload.nodes.length}  边: ${payload.edges.length}（未渲染）`;
+    return;
+  }
+  try {
+    const validIds = new Set(payload.nodes.map((n) => n.node_id));
+    const nodes = payload.nodes.map((n) => ({
+      id: n.node_id,
+      label: n.label,
+      title: `${n.node_type} · ${JSON.stringify(n.attributes)}`,
+      color: ENTITY_COLORS[(n.attributes || {}).entity_type] || "#e2e8f0",
+      shape: n.provisional ? "box" : "ellipse",
+    }));
+    // Defensive: drop any edge referencing a node id that isn't present --
+    // vis-network throws (and aborts the whole render) on a dangling
+    // from/to reference instead of skipping just that one edge.
+    const droppedEdges = [];
+    const edges = payload.edges
+      .filter((e) => {
+        const ok = validIds.has(e.src_id) && validIds.has(e.dst_id);
+        if (!ok) droppedEdges.push(e);
+        return ok;
+      })
+      .map((e, i) => ({
+        id: i, from: e.src_id, to: e.dst_id, label: e.relation, arrows: "to",
+        font: { size: 11, align: "middle" },
+      }));
+    if (droppedEdges.length) {
+      console.warn("Dropped edges with dangling node reference:", droppedEdges);
+    }
+
+    const data = {
+      nodes: new vis.DataSet(nodes),
+      edges: new vis.DataSet(edges),
+    };
+    const options = {
+      nodes: { font: { size: 14 } },
+      edges: { color: "#94a3b8" },
+      physics: { stabilization: true },
+      autoResize: true,
+      height: "480px",
+      width: "100%",
+    };
+    network = new vis.Network(document.getElementById("graph"), data, options);
+    // vis-network's own size-change detection can miss viewport changes
+    // triggered by opening/closing DevTools (or any container resize) and
+    // leave the canvas drawn at a stale/zero size, making the graph appear
+    // to vanish even though the data is still intact. Force an explicit
+    // redraw shortly after creation and on every window resize.
+    setTimeout(() => { network.redraw(); network.fit(); }, 100);
+    window.addEventListener("resize", () => {
+      if (network) { network.redraw(); network.fit(); }
+    });
+    graphSummary.textContent = `节点: ${nodes.length}  边: ${edges.length}` +
+      (droppedEdges.length ? `（已跳过 ${droppedEdges.length} 条无效引用边，见控制台）` : "");
+  } catch (err) {
+    console.error("renderGraph failed:", err);
+    document.getElementById("graph").innerHTML =
+      '<div style="padding:16px;color:#b91c1c;font-size:13px;white-space:pre-wrap;">' +
+      '图谱渲染出错：' + escapeHtml(err && err.message ? err.message : String(err)) +
+      '</div>';
+    graphSummary.textContent = `节点: ${payload.nodes.length}  边: ${payload.edges.length}（渲染失败）`;
+  }
+}
+
+function subscribe(jobId) {
+  const source = new EventSource(`/api/jobs/${jobId}/events`);
+
+  source.addEventListener("stage", (ev) => {
+    const data = JSON.parse(ev.data);
+    setStage(data.stage, data.detail, data.stage === "error");
+    if (data.stage === "uploading") setProgress(5);
+    if (data.stage === "mineru_parsing") setProgress(15);
+    if (data.stage === "langextract_extracting") setProgress(55);
+    if (data.stage === "building_graph") setProgress(85);
+    if (data.stage === "done") { setProgress(100); submitBtn.disabled = false; source.close(); }
+    if (data.stage === "error") { submitBtn.disabled = false; source.close(); }
+  });
+
+  source.addEventListener("mineru_state", (ev) => {
+    const data = JSON.parse(ev.data);
+    const pages = data.total_pages ? ` (${data.extracted_pages ?? 0}/${data.total_pages} 页)` : "";
+    setStage("mineru_parsing", `${data.state}${pages}`);
+    if (data.total_pages) {
+      setProgress(15 + 30 * ((data.extracted_pages || 0) / data.total_pages));
+    }
+  });
+
+  source.addEventListener("extraction", (ev) => appendExtractionRow(JSON.parse(ev.data)));
+
+  source.addEventListener("graph", (ev) => renderGraph(JSON.parse(ev.data)));
+
+  source.addEventListener("error", (ev) => {
+    if (ev.data) {
+      const data = JSON.parse(ev.data);
+      setStage("error", data.message, true);
+    }
+    submitBtn.disabled = false;
+  });
+}
+
+form.addEventListener("submit", async (e) => {
+  e.preventDefault();
+  if (!fileInput.files.length) return;
+
+  submitBtn.disabled = true;
+  extractionBody.innerHTML = "";
+  graphSummary.textContent = "";
+  setProgress(0);
+  setStage("uploading", "上传中...");
+
+  const formData = new FormData();
+  formData.append("file", fileInput.files[0]);
+
+  try {
+    const resp = await fetch("/api/jobs", { method: "POST", body: formData });
+    const data = await resp.json();
+    if (!resp.ok) {
+      setStage("error", data.error || "上传失败", true);
+      submitBtn.disabled = false;
+      return;
+    }
+    subscribe(data.job_id);
+  } catch (err) {
+    setStage("error", String(err), true);
+    submitBtn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>

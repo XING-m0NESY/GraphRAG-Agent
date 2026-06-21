@@ -1,0 +1,290 @@
+[
+  {
+    "node_id": "e1",
+    "label": "8086汇编语言课程",
+    "entity_type": "Event",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Event"
+    }
+  },
+  {
+    "node_id": "e2",
+    "label": "我",
+    "entity_type": "Person",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Person"
+    }
+  },
+  {
+    "node_id": "e3",
+    "label": "高级语言",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e4",
+    "label": "计算机底层运行逻辑",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e5",
+    "label": "寄存器",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e6",
+    "label": "内存地址",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e7",
+    "label": "分段寻址",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e8",
+    "label": "八个综合实验",
+    "entity_type": "Event",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Event"
+    }
+  },
+  {
+    "node_id": "e9",
+    "label": "进制转换",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e10",
+    "label": "计算器程序",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e11",
+    "label": "打字练习",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e12",
+    "label": "图形动画",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e13",
+    "label": "磁盘操作",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e14",
+    "label": "模块化编程思路",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e15",
+    "label": "数据缓存",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e16",
+    "label": "现场保护",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  }
+]

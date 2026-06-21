@@ -1,0 +1,3308 @@
+[
+    [
+        {
+            "type": "text",
+            "content": "实验一：CMOS 时间和日期"
+        },
+        {
+            "type": "text",
+            "content": "开发过程说明"
+        },
+        {
+            "type": "text",
+            "content": "核心功能：通过 CMOS 端口读取实时时钟（RTC）数据，并在屏幕窗口中显示，同时实现简单菜单和可选倒计时器。"
+        },
+        {
+            "type": "text",
+            "content": "步骤："
+        },
+        {
+            "type": "text",
+            "content": "编写菜单显示函数，接收用户选择"
+        },
+        {
+            "type": "text",
+            "content": "编写读取 CMOS 时间的函数，将 BCD 转为十进制显示"
+        },
+        {
+            "type": "text",
+            "content": "实现日期 / 时间修改功能（调用 DOS 中断）"
+        },
+        {
+            "type": "text",
+            "content": "实现可选 60 秒倒计时器"
+        },
+        {
+            "type": "text",
+            "content": "data segment"
+        },
+        {
+            "type": "text",
+            "content": "menu db '1. Display Date/Time',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db '2. Modify Date/Time',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db '3. 60s Countdown',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db '4. Exit',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db 'Choose: $'"
+        },
+        {
+            "type": "text",
+            "content": "date_buf db 10 dup(0)"
+        },
+        {
+            "type": "text",
+            "content": "time_buf db 10 dup(0)"
+        },
+        {
+            "type": "text",
+            "content": "new_date db 'Enter new date (MM/DD/YY): $'"
+        },
+        {
+            "type": "text",
+            "content": "new_time db 'Enter new time (HH:MM:SS): $'"
+        },
+        {
+            "type": "text",
+            "content": "countdown db 'Countdown: 60',0Dh,0Ah,'$'"
+        },
+        {
+            "type": "text",
+            "content": "newline db 0Dh,0Ah,'$'"
+        },
+        {
+            "type": "text",
+            "content": "data ends"
+        },
+        {
+            "type": "text",
+            "content": "code segment"
+        },
+        {
+            "type": "text",
+            "content": "assume cs:code,ds:data"
+        },
+        {
+            "type": "text",
+            "content": "start:"
+        },
+        {
+            "type": "text",
+            "content": "mov ax,data"
+        },
+        {
+            "type": "text",
+            "content": "mov ds,ax"
+        },
+        {
+            "type": "text",
+            "content": "menu_loop:"
+        },
+        {
+            "type": "text",
+            "content": "; 清屏"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,06h"
+        },
+        {
+            "type": "text",
+            "content": "mov al,0"
+        },
+        {
+            "type": "text",
+            "content": "mov bh,07h"
+        },
+        {
+            "type": "text",
+            "content": "mov cx,0"
+        },
+        {
+            "type": "text",
+            "content": "mov dx,184Fh"
+        },
+        {
+            "type": "text",
+            "content": "int 10h"
+        },
+        {
+            "type": "text",
+            "content": "; 显示菜单"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,menu"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "; 接收选择"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'1'"
+        },
+        {
+            "type": "text",
+            "content": "je disp_dt"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'2'"
+        },
+        {
+            "type": "text",
+            "content": "je mod_dt"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'3'"
+        },
+        {
+            "type": "text",
+            "content": "je count_down"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'4'"
+        },
+        {
+            "type": "text",
+            "content": "je exit_prog"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "disp_dt:"
+        },
+        {
+            "type": "text",
+            "content": "; 读取CMOS时间"
+        },
+        {
+            "type": "text",
+            "content": "mov al,04h ; hour"
+        },
+        {
+            "type": "text",
+            "content": "out 70h,al"
+        },
+        {
+            "type": "text",
+            "content": "in al,71h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,al"
+        },
+        {
+            "type": "text",
+            "content": "and al,0Fh"
+        },
+        {
+            "type": "text",
+            "content": "shr ah,4"
+        },
+        {
+            "type": "text",
+            "content": "add ah,30h"
+        },
+        {
+            "type": "text",
+            "content": "add al,30h"
+        },
+        {
+            "type": "text",
+            "content": "mov time_buf[0],ah"
+        },
+        {
+            "type": "text",
+            "content": "mov time_buf[1],al"
+        },
+        {
+            "type": "text",
+            "content": "mov time_buf[2],':'"
+        },
+        {
+            "type": "text",
+            "content": "mov al,02h ; minute"
+        },
+        {
+            "type": "text",
+            "content": "out 70h,al"
+        },
+        {
+            "type": "text",
+            "content": "in al,71h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,al"
+        },
+        {
+            "type": "text",
+            "content": "and al,0Fh"
+        },
+        {
+            "type": "text",
+            "content": "shr ah,4"
+        },
+        {
+            "type": "text",
+            "content": "add ah,30h"
+        },
+        {
+            "type": "text",
+            "content": "add al,30h"
+        },
+        {
+            "type": "text",
+            "content": "mov time_buf[3],ah"
+        },
+        {
+            "type": "text",
+            "content": "mov time_buf[4],al"
+        },
+        {
+            "type": "text",
+            "content": "mov time_buf[5],':'"
+        },
+        {
+            "type": "text",
+            "content": "mov al,00h ; second"
+        },
+        {
+            "type": "text",
+            "content": "out 70h,al"
+        },
+        {
+            "type": "text",
+            "content": "in al,71h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,al"
+        },
+        {
+            "type": "text",
+            "content": "and al,0Fh"
+        },
+        {
+            "type": "text",
+            "content": "shr ah,4"
+        },
+        {
+            "type": "text",
+            "content": "add ah,30h"
+        },
+        {
+            "type": "text",
+            "content": "add al,30h"
+        },
+        {
+            "type": "text",
+            "content": "mov time_buf[6],ah"
+        },
+        {
+            "type": "text",
+            "content": "mov time_buf[7],al"
+        },
+        {
+            "type": "text",
+            "content": "mov time_buf[8],'$'"
+        },
+        {
+            "type": "text",
+            "content": "; 读取CMOS日期"
+        },
+        {
+            "type": "text",
+            "content": "mov al,09h ; year"
+        },
+        {
+            "type": "text",
+            "content": "out 70h,al"
+        },
+        {
+            "type": "text",
+            "content": "in al,71h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,al"
+        },
+        {
+            "type": "text",
+            "content": "and al,0Fh"
+        },
+        {
+            "type": "text",
+            "content": "shr ah,4"
+        },
+        {
+            "type": "text",
+            "content": "add ah,30h"
+        },
+        {
+            "type": "text",
+            "content": "add al,30h"
+        },
+        {
+            "type": "text",
+            "content": "mov date_buf[0],ah"
+        },
+        {
+            "type": "text",
+            "content": "mov date_buf[1],al"
+        },
+        {
+            "type": "text",
+            "content": "mov date_buf[2],'/'"
+        },
+        {
+            "type": "text",
+            "content": "mov al,08h ; month"
+        },
+        {
+            "type": "text",
+            "content": "out 70h,al"
+        },
+        {
+            "type": "text",
+            "content": "in al,71h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,al"
+        },
+        {
+            "type": "text",
+            "content": "and al,0Fh"
+        },
+        {
+            "type": "text",
+            "content": "shr ah,4"
+        },
+        {
+            "type": "text",
+            "content": "add ah,30h"
+        },
+        {
+            "type": "text",
+            "content": "add al,30h"
+        },
+        {
+            "type": "text",
+            "content": "mov date_buf[3],ah"
+        },
+        {
+            "type": "text",
+            "content": "mov date_buf[4],al"
+        },
+        {
+            "type": "text",
+            "content": "mov date_buf[5],'/'"
+        },
+        {
+            "type": "text",
+            "content": "mov al,07h ; day"
+        },
+        {
+            "type": "text",
+            "content": "out 70h,al"
+        },
+        {
+            "type": "text",
+            "content": "in al,71h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,al"
+        },
+        {
+            "type": "text",
+            "content": "and al,0Fh"
+        },
+        {
+            "type": "text",
+            "content": "shr ah,4"
+        },
+        {
+            "type": "text",
+            "content": "add ah,30h"
+        },
+        {
+            "type": "text",
+            "content": "add al,30h"
+        },
+        {
+            "type": "text",
+            "content": "mov date_buf[6],ah"
+        },
+        {
+            "type": "text",
+            "content": "mov date_buf[7],al"
+        },
+        {
+            "type": "text",
+            "content": "mov date_buf[8],'$'"
+        },
+        {
+            "type": "text",
+            "content": "; 显示时间日期"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,time_buf"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,newline"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,date_buf"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "mod_dt:"
+        },
+        {
+            "type": "text",
+            "content": "; 修改日期时间（简化，调用DOS中断）"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,new_date"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,date_buf"
+        },
+        {
+            "type": "text",
+            "content": "mov byte ptr date_buf,10"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,new_time"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,time_buf"
+        },
+        {
+            "type": "text",
+            "content": "mov byte ptr time_buf,10"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "count_down:"
+        },
+        {
+            "type": "text",
+            "content": "mov cx,60"
+        },
+        {
+            "type": "text",
+            "content": "count_loop:"
+        },
+        {
+            "type": "text",
+            "content": "; 清屏部分"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,06h"
+        },
+        {
+            "type": "text",
+            "content": "mov al,0"
+        },
+        {
+            "type": "text",
+            "content": "mov bh,07h"
+        },
+        {
+            "type": "text",
+            "content": "mov cx,0"
+        },
+        {
+            "type": "text",
+            "content": "mov dx,184Fh"
+        },
+        {
+            "type": "text",
+            "content": "int 10h"
+        },
+        {
+            "type": "text",
+            "content": "; 显示倒计时"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,countdown"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "; 延时"
+        },
+        {
+            "type": "text",
+            "content": "mov bx,0FFFFh"
+        },
+        {
+            "type": "text",
+            "content": "delay1:"
+        },
+        {
+            "type": "text",
+            "content": "mov di,0FFFFh"
+        },
+        {
+            "type": "text",
+            "content": "delay2:"
+        },
+        {
+            "type": "text",
+            "content": "dec di"
+        },
+        {
+            "type": "text",
+            "content": "jnz delay2"
+        },
+        {
+            "type": "text",
+            "content": "dec bx"
+        },
+        {
+            "type": "text",
+            "content": "jnz delay1"
+        },
+        {
+            "type": "text",
+            "content": "dec cx"
+        },
+        {
+            "type": "text",
+            "content": "cmp cx,0"
+        },
+        {
+            "type": "text",
+            "content": "jz count_end"
+        },
+        {
+            "type": "text",
+            "content": "mov al,cl"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,0"
+        },
+        {
+            "type": "text",
+            "content": "mov bl,10"
+        },
+        {
+            "type": "text",
+            "content": "div bl"
+        },
+        {
+            "type": "text",
+            "content": "add ah,30h"
+        },
+        {
+            "type": "text",
+            "content": "add al,30h"
+        },
+        {
+            "type": "text",
+            "content": "mov countdown[10],al"
+        },
+        {
+            "type": "text",
+            "content": "mov countdown[11],ah"
+        },
+        {
+            "type": "text",
+            "content": "jmp count_loop"
+        },
+        {
+            "type": "text",
+            "content": "count_end:"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "exit_prog:"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,4Ch"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "code ends"
+        },
+        {
+            "type": "text",
+            "content": "end start"
+        },
+        {
+            "type": "text",
+            "content": "实验二：英文打字练习软件"
+        },
+        {
+            "type": "text",
+            "content": "开发过程说明"
+        },
+        {
+            "type": "text",
+            "content": "核心功能：实现照打、覆盖打、名次显示等打字练习功能。"
+        },
+        {
+            "type": "text",
+            "content": "步骤："
+        },
+        {
+            "type": "text",
+            "content": "编写菜单，显示 4 个选项"
+        },
+        {
+            "type": "text",
+            "content": "照打模式：显示样本文本，用户输入后统计正确率"
+        },
+        {
+            "type": "text",
+            "content": "覆盖打模式：在原文上输入，错误字符反显并响铃"
+        },
+        {
+            "type": "text",
+            "content": "可选：存储名字和成绩的名次数组"
+        },
+        {
+            "type": "text",
+            "content": "data segment"
+        },
+        {
+            "type": "text",
+            "content": "menu db '1. Type Along',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db '2. Overwrite',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db '3. Ranking',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db '4. Exit',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db 'Choose: $'"
+        },
+        {
+            "type": "text",
+            "content": "sample db 'Hello, this is a typing test!',0Dh,0Ah,'$'"
+        },
+        {
+            "type": "text",
+            "content": "prompt db 'Type the above line:',0Dh,0Ah,'$'"
+        },
+        {
+            "type": "text",
+            "content": "newline db 0Dh,0Ah,'$'"
+        },
+        {
+            "type": "text",
+            "content": "correct dw 0"
+        },
+        {
+            "type": "text",
+            "content": "wrong dw 0"
+        },
+        {
+            "type": "text",
+            "content": "score_msg db 'Score: Correct=$'"
+        },
+        {
+            "type": "text",
+            "content": "score_buf db 5 dup(0)"
+        },
+        {
+            "type": "text",
+            "content": "data ends"
+        },
+        {
+            "type": "text",
+            "content": "code segment"
+        },
+        {
+            "type": "text",
+            "content": "assume cs:code,ds:data"
+        },
+        {
+            "type": "text",
+            "content": "start:"
+        },
+        {
+            "type": "text",
+            "content": "mov ax,data"
+        },
+        {
+            "type": "text",
+            "content": "mov ds,ax"
+        },
+        {
+            "type": "text",
+            "content": "menu_loop:"
+        },
+        {
+            "type": "text",
+            "content": "; 清屏"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,06h"
+        },
+        {
+            "type": "text",
+            "content": "mov al,0"
+        },
+        {
+            "type": "text",
+            "content": "mov bh,07h"
+        },
+        {
+            "type": "text",
+            "content": "mov cx,0"
+        },
+        {
+            "type": "text",
+            "content": "mov dx,184Fh"
+        },
+        {
+            "type": "text",
+            "content": "int 10h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,menu"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'1'"
+        },
+        {
+            "type": "text",
+            "content": "je type_along"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'2'"
+        },
+        {
+            "type": "text",
+            "content": "je overwrite"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'3'"
+        },
+        {
+            "type": "text",
+            "content": "je ranking"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'4'"
+        },
+        {
+            "type": "text",
+            "content": "je exit_prog"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "type_along:"
+        },
+        {
+            "type": "text",
+            "content": "mov correct,0"
+        },
+        {
+            "type": "text",
+            "content": "mov wrong,0"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,sample"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,prompt"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "lea si,sample"
+        },
+        {
+            "type": "text",
+            "content": "type_loop:"
+        },
+        {
+            "type": "text",
+            "content": "lodsb"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'$'"
+        },
+        {
+            "type": "text",
+            "content": "je type_end"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,[si-1]"
+        },
+        {
+            "type": "text",
+            "content": "je correct_inc"
+        },
+        {
+            "type": "text",
+            "content": "inc wrong"
+        },
+        {
+            "type": "text",
+            "content": "jmp type_loop"
+        },
+        {
+            "type": "text",
+            "content": "correct_inc:"
+        },
+        {
+            "type": "text",
+            "content": "inc correct"
+        },
+        {
+            "type": "text",
+            "content": "jmp type_loop"
+        },
+        {
+            "type": "text",
+            "content": "type_end:"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,newline"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,score_msg"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ax,correct"
+        },
+        {
+            "type": "text",
+            "content": "call num2str"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,score_buf"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "overwrite:"
+        },
+        {
+            "type": "text",
+            "content": "; 简化实现，直接显示文本并在原位置输入（略，核心逻辑同照打，需修改光标位置和字符属性）"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "ranking:"
+        },
+        {
+            "type": "text",
+            "content": "; 简化实现，暂存名次（略）"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "num2str proc ; AX转为字符串存到score_buf"
+        },
+        {
+            "type": "text",
+            "content": "mov bx,10"
+        },
+        {
+            "type": "text",
+            "content": "mov cx,0"
+        },
+        {
+            "type": "text",
+            "content": "num_loop:"
+        },
+        {
+            "type": "text",
+            "content": "xor dx,dx"
+        },
+        {
+            "type": "text",
+            "content": "div bx"
+        },
+        {
+            "type": "text",
+            "content": "add dl,30h"
+        },
+        {
+            "type": "text",
+            "content": "mov score_buf[cx],dl"
+        },
+        {
+            "type": "text",
+            "content": "inc cx"
+        },
+        {
+            "type": "text",
+            "content": "cmp ax,0"
+        },
+        {
+            "type": "text",
+            "content": "jne num_loop"
+        },
+        {
+            "type": "text",
+            "content": "mov al,'$'"
+        },
+        {
+            "type": "text",
+            "content": "mov score_buf[cx],al"
+        },
+        {
+            "type": "text",
+            "content": "ret"
+        },
+        {
+            "type": "text",
+            "content": "num2str endp"
+        },
+        {
+            "type": "text",
+            "content": "exit_prog:"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,4Ch"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "code ends"
+        },
+        {
+            "type": "text",
+            "content": "end start"
+        },
+        {
+            "type": "text",
+            "content": "实验三：英文填字游戏软件"
+        },
+        {
+            "type": "text",
+            "content": "开发过程说明"
+        },
+        {
+            "type": "text",
+            "content": "核心功能：随机显示带缺失字母的单词，用户输入并补全，统计错误次数。"
+        },
+        {
+            "type": "text",
+            "content": "步骤："
+        },
+        {
+            "type": "text",
+            "content": "菜单显示：填字、奖励、名次、退出"
+        },
+        {
+            "type": "text",
+            "content": "从单词库中读取单词，随机挖空字母"
+        },
+        {
+            "type": "text",
+            "content": "用户输入补全，统计错误次数，三次错误给出答案"
+        },
+        {
+            "type": "text",
+            "content": "可选：按 F1 显示单词释义"
+        },
+        {
+            "type": "text",
+            "content": "data segment"
+        },
+        {
+            "type": "text",
+            "content": "menu db '1. Fill Words',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db '2. Ranking',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db '3. Exit',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db 'Choose: $'"
+        },
+        {
+            "type": "text",
+            "content": "word1 db 'H_ll_',0 ; Hello"
+        },
+        {
+            "type": "text",
+            "content": "ans1 db 'Hello',0"
+        },
+        {
+            "type": "text",
+            "content": "prompt db 'Fill the blanks:',0Dh,0Ah,'$'"
+        },
+        {
+            "type": "text",
+            "content": "wrong_cnt dw 0"
+        },
+        {
+            "type": "text",
+            "content": "newline db 0Dh,0Ah,'$'"
+        },
+        {
+            "type": "text",
+            "content": "answer_msg db 'The answer is: $'"
+        },
+        {
+            "type": "text",
+            "content": "data ends"
+        },
+        {
+            "type": "text",
+            "content": "code segment"
+        },
+        {
+            "type": "text",
+            "content": "assume cs:code,ds:data"
+        },
+        {
+            "type": "text",
+            "content": "start:"
+        },
+        {
+            "type": "text",
+            "content": "mov ax,data"
+        },
+        {
+            "type": "text",
+            "content": "mov ds,ax"
+        },
+        {
+            "type": "text",
+            "content": "menu_loop:"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,06h"
+        },
+        {
+            "type": "text",
+            "content": "mov al,0"
+        },
+        {
+            "type": "text",
+            "content": "mov bh,07h"
+        },
+        {
+            "type": "text",
+            "content": "mov cx,0"
+        },
+        {
+            "type": "text",
+            "content": "mov dx,184Fh"
+        },
+        {
+            "type": "text",
+            "content": "int 10h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,menu"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'1'"
+        },
+        {
+            "type": "text",
+            "content": "je fill_words"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'2'"
+        },
+        {
+            "type": "text",
+            "content": "je ranking"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'3'"
+        },
+        {
+            "type": "text",
+            "content": "je exit_prog"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "fill_words:"
+        },
+        {
+            "type": "text",
+            "content": "mov wrong_cnt,0"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,prompt"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,word1"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,newline"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "lea si,word1"
+        },
+        {
+            "type": "text",
+            "content": "fill_loop:"
+        },
+        {
+            "type": "text",
+            "content": "lodsb"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,0"
+        },
+        {
+            "type": "text",
+            "content": "je fill_end"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'_'"
+        },
+        {
+            "type": "text",
+            "content": "je need_fill"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,0Eh"
+        },
+        {
+            "type": "text",
+            "content": "int 10h"
+        },
+        {
+            "type": "text",
+            "content": "jmp fill_loop"
+        },
+        {
+            "type": "text",
+            "content": "need_fill:"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,[ans1 + si - word1 - 1]"
+        },
+        {
+            "type": "text",
+            "content": "je fill_correct"
+        },
+        {
+            "type": "text",
+            "content": "inc wrong_cnt"
+        },
+        {
+            "type": "text",
+            "content": "cmp wrong_cnt,3"
+        },
+        {
+            "type": "text",
+            "content": "je show_ans"
+        },
+        {
+            "type": "text",
+            "content": "jmp fill_loop"
+        },
+        {
+            "type": "text",
+            "content": "fill_correct:"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,0Eh"
+        },
+        {
+            "type": "text",
+            "content": "mov al,[ans1 + si - word1 - 1]"
+        },
+        {
+            "type": "text",
+            "content": "int 10h"
+        },
+        {
+            "type": "text",
+            "content": "jmp fill_loop"
+        },
+        {
+            "type": "text",
+            "content": "show_ans:"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,newline"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,answer_msg"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,ans1"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "fill_end:"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "ranking:"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "exit_prog:"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,4Ch"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "code ends"
+        },
+        {
+            "type": "text",
+            "content": "end start"
+        },
+        {
+            "type": "text",
+            "content": "实验四：设计一个小计算器"
+        },
+        {
+            "type": "text",
+            "content": "开发过程说明"
+        },
+        {
+            "type": "text",
+            "content": "核心功能：实现加减乘除四则运算，支持负数显示、除零错误处理。"
+        },
+        {
+            "type": "text",
+            "content": "步骤："
+        },
+        {
+            "type": "text",
+            "content": "编写菜单，接收用户选择的运算符"
+        },
+        {
+            "type": "text",
+            "content": "输入两个十进制数，支持正负号"
+        },
+        {
+            "type": "text",
+            "content": "实现加减乘除运算，除零错误提示"
+        },
+        {
+            "type": "text",
+            "content": "结果带符号输出"
+        },
+        {
+            "type": "text",
+            "content": "data segment"
+        },
+        {
+            "type": "text",
+            "content": "prompt1 db 'Enter first number: $'"
+        },
+        {
+            "type": "text",
+            "content": "prompt2 db 'Enter operator (+-*/): $'"
+        },
+        {
+            "type": "text",
+            "content": "prompt3 db 'Enter second number: $'"
+        },
+        {
+            "type": "text",
+            "content": "result_msg db 'Result: $'"
+        },
+        {
+            "type": "text",
+            "content": "divide_zero db 'Error: Divide by zero!',0Dh,0Ah,'$'"
+        },
+        {
+            "type": "text",
+            "content": "num1 dw 0"
+        },
+        {
+            "type": "text",
+            "content": "num2 dw 0"
+        },
+        {
+            "type": "text",
+            "content": "op db ?"
+        },
+        {
+            "type": "text",
+            "content": "res dw 0"
+        },
+        {
+            "type": "text",
+            "content": "sign db 0"
+        },
+        {
+            "type": "text",
+            "content": "res_buf db 10 dup(0)"
+        },
+        {
+            "type": "text",
+            "content": "data ends"
+        },
+        {
+            "type": "text",
+            "content": "code segment"
+        },
+        {
+            "type": "text",
+            "content": "assume cs:code,ds:data"
+        },
+        {
+            "type": "text",
+            "content": "start:"
+        },
+        {
+            "type": "text",
+            "content": "mov ax,data"
+        },
+        {
+            "type": "text",
+            "content": "mov ds,ax"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,06h"
+        },
+        {
+            "type": "text",
+            "content": "mov al,0"
+        },
+        {
+            "type": "text",
+            "content": "mov bh,07h"
+        },
+        {
+            "type": "text",
+            "content": "mov cx,0"
+        },
+        {
+            "type": "text",
+            "content": "mov dx,184Fh"
+        },
+        {
+            "type": "text",
+            "content": "int 10h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,prompt1"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "call input_num"
+        },
+        {
+            "type": "text",
+            "content": "mov num1,ax"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,prompt2"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov op,al"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,prompt3"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "call input_num"
+        },
+        {
+            "type": "text",
+            "content": "mov num2,ax"
+        },
+        {
+            "type": "text",
+            "content": "mov ax,num1"
+        },
+        {
+            "type": "text",
+            "content": "mov bx,num2"
+        },
+        {
+            "type": "text",
+            "content": "cmp op,'+'"
+        },
+        {
+            "type": "text",
+            "content": "je do_add"
+        },
+        {
+            "type": "text",
+            "content": "cmp op,'-'"
+        },
+        {
+            "type": "text",
+            "content": "je do_sub"
+        },
+        {
+            "type": "text",
+            "content": "cmp op,'*'"
+        },
+        {
+            "type": "text",
+            "content": "je do_mul"
+        },
+        {
+            "type": "text",
+            "content": "cmp op,'/'"
+        },
+        {
+            "type": "text",
+            "content": "je do_div"
+        },
+        {
+            "type": "text",
+            "content": "jmp exit_prog"
+        },
+        {
+            "type": "text",
+            "content": "do_add:"
+        },
+        {
+            "type": "text",
+            "content": "add ax,bx"
+        },
+        {
+            "type": "text",
+            "content": "jmp show_res"
+        },
+        {
+            "type": "text",
+            "content": "do_sub:"
+        },
+        {
+            "type": "text",
+            "content": "sub ax,bx"
+        },
+        {
+            "type": "text",
+            "content": "jmp show_res"
+        },
+        {
+            "type": "text",
+            "content": "do_mul:"
+        },
+        {
+            "type": "text",
+            "content": "mul bx"
+        },
+        {
+            "type": "text",
+            "content": "jmp show_res"
+        },
+        {
+            "type": "text",
+            "content": "do_div:"
+        },
+        {
+            "type": "text",
+            "content": "cmp bx,0"
+        },
+        {
+            "type": "text",
+            "content": "je div_err"
+        },
+        {
+            "type": "text",
+            "content": "cwd"
+        },
+        {
+            "type": "text",
+            "content": "div bx"
+        },
+        {
+            "type": "text",
+            "content": "jmp show_res"
+        },
+        {
+            "type": "text",
+            "content": "div_err:"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,divide_zero"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "jmp exit_prog"
+        },
+        {
+            "type": "text",
+            "content": "show_res:"
+        },
+        {
+            "type": "text",
+            "content": "mov res,ax"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,result_msg"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ax,res"
+        },
+        {
+            "type": "text",
+            "content": "call num2str"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,res_buf"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "exit_prog:"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,4Ch"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "input_num proc ; 输入十进制数，返回AX"
+        },
+        {
+            "type": "text",
+            "content": "mov sign,0"
+        },
+        {
+            "type": "text",
+            "content": "mov num1,0"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'-'"
+        },
+        {
+            "type": "text",
+            "content": "jne input_loop"
+        },
+        {
+            "type": "text",
+            "content": "mov sign,1"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "input_loop:"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,0Dh"
+        },
+        {
+            "type": "text",
+            "content": "je input_end"
+        },
+        {
+            "type": "text",
+            "content": "sub al,30h"
+        },
+        {
+            "type": "text",
+            "content": "mov bx,num1"
+        },
+        {
+            "type": "text",
+            "content": "mov cx,10"
+        },
+        {
+            "type": "text",
+            "content": "mul cx"
+        },
+        {
+            "type": "text",
+            "content": "add ax,bx"
+        },
+        {
+            "type": "text",
+            "content": "mov num1,ax"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "jmp input_loop"
+        },
+        {
+            "type": "text",
+            "content": "input_end:"
+        },
+        {
+            "type": "text",
+            "content": "cmp sign,1"
+        },
+        {
+            "type": "text",
+            "content": "jne no_neg"
+        },
+        {
+            "type": "text",
+            "content": "neg ax"
+        },
+        {
+            "type": "text",
+            "content": "no_neg:"
+        },
+        {
+            "type": "text",
+            "content": "ret"
+        },
+        {
+            "type": "text",
+            "content": "input_num endp"
+        },
+        {
+            "type": "text",
+            "content": "num2str proc ; AX转字符串到res_buf"
+        },
+        {
+            "type": "text",
+            "content": "mov bx,10"
+        },
+        {
+            "type": "text",
+            "content": "mov cx,0"
+        },
+        {
+            "type": "text",
+            "content": "cmp ax,0"
+        },
+        {
+            "type": "text",
+            "content": "jge num_loop"
+        },
+        {
+            "type": "text",
+            "content": "mov res_buf[0],'-'"
+        },
+        {
+            "type": "text",
+            "content": "inc cx"
+        },
+        {
+            "type": "text",
+            "content": "neg ax"
+        },
+        {
+            "type": "text",
+            "content": "num_loop:"
+        },
+        {
+            "type": "text",
+            "content": "xor dx,dx"
+        },
+        {
+            "type": "text",
+            "content": "div bx"
+        },
+        {
+            "type": "text",
+            "content": "add dl,30h"
+        },
+        {
+            "type": "text",
+            "content": "mov res_buf[cx],dl"
+        },
+        {
+            "type": "text",
+            "content": "inc cx"
+        },
+        {
+            "type": "text",
+            "content": "cmp ax,0"
+        },
+        {
+            "type": "text",
+            "content": "jne num_loop"
+        },
+        {
+            "type": "text",
+            "content": "mov al,'$'"
+        },
+        {
+            "type": "text",
+            "content": "mov res_buf[cx],al"
+        },
+        {
+            "type": "text",
+            "content": "ret"
+        },
+        {
+            "type": "text",
+            "content": "num2str endp"
+        },
+        {
+            "type": "text",
+            "content": "code ends"
+        },
+        {
+            "type": "text",
+            "content": "end start"
+        },
+        {
+            "type": "text",
+            "content": "实验五：小学生算术练习软件"
+        },
+        {
+            "type": "text",
+            "content": "开发过程说明"
+        },
+        {
+            "type": "text",
+            "content": "核心功能：随机生成加减乘除练习题，判断用户答案并反馈。"
+        },
+        {
+            "type": "text",
+            "content": "步骤："
+        },
+        {
+            "type": "text",
+            "content": "菜单选择运算类型（加减 / 乘除）"
+        },
+        {
+            "type": "text",
+            "content": "随机生成题目（两位数加减、一位数乘除）"
+        },
+        {
+            "type": "text",
+            "content": "用户输入答案，判断对错，两次错误给出答案"
+        },
+        {
+            "type": "text",
+            "content": "可选：计时功能"
+        },
+        {
+            "type": "text",
+            "content": "data segment"
+        },
+        {
+            "type": "text",
+            "content": "menu db '1. Addition/Subtraction',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db '2. Multiplication/Division',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db '3. Exit',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db 'Choose: $'"
+        },
+        {
+            "type": "text",
+            "content": "add_prompt db 'Enter your answer: $'"
+        },
+        {
+            "type": "text",
+            "content": "correct_msg db 'Correct!',0Dh,0Ah,'$'"
+        },
+        {
+            "type": "text",
+            "content": "wrong_msg db 'Wrong! Try again.',0Dh,0Ah,'$'"
+        },
+        {
+            "type": "text",
+            "content": "answer_msg db 'The answer is: $'"
+        },
+        {
+            "type": "text",
+            "content": "num1 dw 0"
+        },
+        {
+            "type": "text",
+            "content": "num2 dw 0"
+        },
+        {
+            "type": "text",
+            "content": "op db ?"
+        },
+        {
+            "type": "text",
+            "content": "ans dw 0"
+        },
+        {
+            "type": "text",
+            "content": "wrong_cnt dw 0"
+        },
+        {
+            "type": "text",
+            "content": "data ends"
+        },
+        {
+            "type": "text",
+            "content": "code segment"
+        },
+        {
+            "type": "text",
+            "content": "assume cs:code,ds:data"
+        },
+        {
+            "type": "text",
+            "content": "start:"
+        },
+        {
+            "type": "text",
+            "content": "mov ax,data"
+        },
+        {
+            "type": "text",
+            "content": "mov ds,ax"
+        },
+        {
+            "type": "text",
+            "content": "menu_loop:"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,06h"
+        },
+        {
+            "type": "text",
+            "content": "mov al,0"
+        },
+        {
+            "type": "text",
+            "content": "mov bh,07h"
+        },
+        {
+            "type": "text",
+            "content": "mov cx,0"
+        },
+        {
+            "type": "text",
+            "content": "mov dx,184Fh"
+        },
+        {
+            "type": "text",
+            "content": "int 10h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,menu"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'1'"
+        },
+        {
+            "type": "text",
+            "content": "je add_sub"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'2'"
+        },
+        {
+            "type": "text",
+            "content": "je mul_div"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'3'"
+        },
+        {
+            "type": "text",
+            "content": "je exit_prog"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "add_sub:"
+        },
+        {
+            "type": "text",
+            "content": "mov wrong_cnt,0"
+        },
+        {
+            "type": "text",
+            "content": "call gen_rand_2digit"
+        },
+        {
+            "type": "text",
+            "content": "mov num1,ax"
+        },
+        {
+            "type": "text",
+            "content": "call gen_rand_2digit"
+        },
+        {
+            "type": "text",
+            "content": "mov num2,ax"
+        },
+        {
+            "type": "text",
+            "content": "mov op,'+'"
+        },
+        {
+            "type": "text",
+            "content": "mov ax,num1"
+        },
+        {
+            "type": "text",
+            "content": "add ax,num2"
+        },
+        {
+            "type": "text",
+            "content": "mov ans,ax"
+        },
+        {
+            "type": "text",
+            "content": "mov ax,num1"
+        },
+        {
+            "type": "text",
+            "content": "call print_num"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,02h"
+        },
+        {
+            "type": "text",
+            "content": "mov dl,'+'"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ax,num2"
+        },
+        {
+            "type": "text",
+            "content": "call print_num"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,02h"
+        },
+        {
+            "type": "text",
+            "content": "mov dl,'='"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,add_prompt"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "sub al,30h"
+        },
+        {
+            "type": "text",
+            "content": "mov bl,al"
+        },
+        {
+            "type": "text",
+            "content": "cmp bx,ans"
+        },
+        {
+            "type": "text",
+            "content": "je correct"
+        },
+        {
+            "type": "text",
+            "content": "inc wrong_cnt"
+        },
+        {
+            "type": "text",
+            "content": "cmp wrong_cnt,2"
+        },
+        {
+            "type": "text",
+            "content": "je show_ans"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,wrong_msg"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "jmp add_sub"
+        },
+        {
+            "type": "text",
+            "content": "correct:"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,correct_msg"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "show_ans:"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,answer_msg"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ax,ans"
+        },
+        {
+            "type": "text",
+            "content": "call print_num"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "mul_div:"
+        },
+        {
+            "type": "text",
+            "content": "; 简化实现，同加减逻辑，随机生成一位数乘除"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "gen_rand_2digit proc ; 生成0-99随机数到AX"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,00h"
+        },
+        {
+            "type": "text",
+            "content": "int 1Ah ; 读取时钟计数"
+        },
+        {
+            "type": "text",
+            "content": "mov ax,dx"
+        },
+        {
+            "type": "text",
+            "content": "mov bx,100"
+        },
+        {
+            "type": "text",
+            "content": "div bx"
+        },
+        {
+            "type": "text",
+            "content": "mov ax,dx"
+        },
+        {
+            "type": "text",
+            "content": "ret"
+        },
+        {
+            "type": "text",
+            "content": "gen_rand_2digit endp"
+        },
+        {
+            "type": "text",
+            "content": "print_num proc ; AX转十进制输出"
+        },
+        {
+            "type": "text",
+            "content": "mov bx,10"
+        },
+        {
+            "type": "text",
+            "content": "mov cx,0"
+        },
+        {
+            "type": "text",
+            "content": "print_loop:"
+        },
+        {
+            "type": "text",
+            "content": "xor dx,dx"
+        },
+        {
+            "type": "text",
+            "content": "div bx"
+        },
+        {
+            "type": "text",
+            "content": "push dx"
+        },
+        {
+            "type": "text",
+            "content": "inc cx"
+        },
+        {
+            "type": "text",
+            "content": "cmp ax,0"
+        },
+        {
+            "type": "text",
+            "content": "jne print_loop"
+        },
+        {
+            "type": "text",
+            "content": "print_out:"
+        },
+        {
+            "type": "text",
+            "content": "pop dx"
+        },
+        {
+            "type": "text",
+            "content": "add dl,30h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,02h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "loop print_out"
+        },
+        {
+            "type": "text",
+            "content": "ret"
+        },
+        {
+            "type": "text",
+            "content": "print_num endp"
+        },
+        {
+            "type": "text",
+            "content": "exit_prog:"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,4Ch"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "code ends"
+        },
+        {
+            "type": "text",
+            "content": "end start"
+        },
+        {
+            "type": "text",
+            "content": "实验六：进制及编码转换工具"
+        },
+        {
+            "type": "text",
+            "content": "开发过程说明"
+        },
+        {
+            "type": "text",
+            "content": "核心功能：实现十进制、二进制、十六进制、BCD 码之间的相互转换。"
+        },
+        {
+            "type": "text",
+            "content": "步骤："
+        },
+        {
+            "type": "text",
+            "content": "菜单显示多种转换选项"
+        },
+        {
+            "type": "text",
+            "content": "输入十进制数，转为二进制 / 十六进制"
+        },
+        {
+            "type": "text",
+            "content": "输入十六进制 / 二进制数，转为十进制"
+        },
+        {
+            "type": "text",
+            "content": "处理带符号数、补码转换"
+        },
+        {
+            "type": "text",
+            "content": "data segment"
+        },
+        {
+            "type": "text",
+            "content": "menu db '1. Dec->Bin',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db '2. Dec->Hex',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db '3. Bin->Dec',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db '4. Hex->Dec',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db '5. Exit',0Dh,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "db 'Choose: $'"
+        },
+        {
+            "type": "text",
+            "content": "prompt db 'Enter number: $'"
+        },
+        {
+            "type": "text",
+            "content": "result_msg db 'Result: $'"
+        },
+        {
+            "type": "text",
+            "content": "input_buf db 20 dup(0)"
+        },
+        {
+            "type": "text",
+            "content": "result_buf db 20 dup(0)"
+        },
+        {
+            "type": "text",
+            "content": "data ends"
+        },
+        {
+            "type": "text",
+            "content": "code segment"
+        },
+        {
+            "type": "text",
+            "content": "assume cs:code,ds:data"
+        },
+        {
+            "type": "text",
+            "content": "start:"
+        },
+        {
+            "type": "text",
+            "content": "mov ax,data"
+        },
+        {
+            "type": "text",
+            "content": "mov ds,ax"
+        },
+        {
+            "type": "text",
+            "content": "menu_loop:"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,06h"
+        },
+        {
+            "type": "text",
+            "content": "mov al,0"
+        },
+        {
+            "type": "text",
+            "content": "mov bh,07h"
+        },
+        {
+            "type": "text",
+            "content": "mov cx,0"
+        },
+        {
+            "type": "text",
+            "content": "mov dx,184Fh"
+        },
+        {
+            "type": "text",
+            "content": "int 10h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,menu"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'1'"
+        },
+        {
+            "type": "text",
+            "content": "je dec2bin"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'2'"
+        },
+        {
+            "type": "text",
+            "content": "je dec2hex"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'3'"
+        },
+        {
+            "type": "text",
+            "content": "je bin2dec"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'4'"
+        },
+        {
+            "type": "text",
+            "content": "je hex2dec"
+        },
+        {
+            "type": "text",
+            "content": "cmp al,'5'"
+        },
+        {
+            "type": "text",
+            "content": "je exit_prog"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "dec2bin:"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,prompt"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,input_buf"
+        },
+        {
+            "type": "text",
+            "content": "mov byte ptr input_buf,20"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "call str2dec"
+        },
+        {
+            "type": "text",
+            "content": "call dec2bin_str"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,result_msg"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,result_buf"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "dec2hex:"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,prompt"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,input_buf"
+        },
+        {
+            "type": "text",
+            "content": "mov byte ptr input_buf,20"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "call str2dec"
+        },
+        {
+            "type": "text",
+            "content": "call dec2hex_str"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,result_msg"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "lea dx,result_buf"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,09h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,01h"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "str2dec proc ; input_buf转十进制到AX"
+        },
+        {
+            "type": "text",
+            "content": "mov si,offset input_buf+2"
+        },
+        {
+            "type": "text",
+            "content": "mov ax,0"
+        },
+        {
+            "type": "text",
+            "content": "mov bx,10"
+        },
+        {
+            "type": "text",
+            "content": "str_loop:"
+        },
+        {
+            "type": "text",
+            "content": "cmp byte ptr [si],0Dh"
+        },
+        {
+            "type": "text",
+            "content": "je str_end"
+        },
+        {
+            "type": "text",
+            "content": "mov dl,[si]"
+        },
+        {
+            "type": "text",
+            "content": "sub dl,30h"
+        },
+        {
+            "type": "text",
+            "content": "mul bx"
+        },
+        {
+            "type": "text",
+            "content": "add ax,dx"
+        },
+        {
+            "type": "text",
+            "content": "inc si"
+        },
+        {
+            "type": "text",
+            "content": "jmp str_loop"
+        },
+        {
+            "type": "text",
+            "content": "str_end:"
+        },
+        {
+            "type": "text",
+            "content": "ret"
+        },
+        {
+            "type": "text",
+            "content": "str2dec endp"
+        },
+        {
+            "type": "text",
+            "content": "dec2bin_str proc ; AX转二进制到result_buf"
+        },
+        {
+            "type": "text",
+            "content": "mov di,offset result_buf"
+        },
+        {
+            "type": "text",
+            "content": "mov cx,16"
+        },
+        {
+            "type": "text",
+            "content": "bin_loop:"
+        },
+        {
+            "type": "text",
+            "content": "rol ax,1"
+        },
+        {
+            "type": "text",
+            "content": "mov dl,al"
+        },
+        {
+            "type": "text",
+            "content": "and dl,1"
+        },
+        {
+            "type": "text",
+            "content": "add dl,30h"
+        },
+        {
+            "type": "text",
+            "content": "mov [di],dl"
+        },
+        {
+            "type": "text",
+            "content": "inc di"
+        },
+        {
+            "type": "text",
+            "content": "loop bin_loop"
+        },
+        {
+            "type": "text",
+            "content": "mov byte ptr [di],'$'"
+        },
+        {
+            "type": "text",
+            "content": "ret"
+        },
+        {
+            "type": "text",
+            "content": "dec2bin_str endp"
+        },
+        {
+            "type": "text",
+            "content": "dec2hex_str proc ; AX转十六进制到result_buf"
+        },
+        {
+            "type": "text",
+            "content": "mov di,offset result_buf"
+        },
+        {
+            "type": "text",
+            "content": "mov cx,4"
+        },
+        {
+            "type": "text",
+            "content": "hex_loop:"
+        },
+        {
+            "type": "text",
+            "content": "rol ax,4"
+        },
+        {
+            "type": "text",
+            "content": "mov dl,al"
+        },
+        {
+            "type": "text",
+            "content": "and dl,0Fh"
+        },
+        {
+            "type": "text",
+            "content": "cmp dl,0Ah"
+        },
+        {
+            "type": "text",
+            "content": "jl hex_num"
+        },
+        {
+            "type": "text",
+            "content": "add dl,7"
+        },
+        {
+            "type": "text",
+            "content": "hex_num:"
+        },
+        {
+            "type": "text",
+            "content": "add dl,30h"
+        },
+        {
+            "type": "text",
+            "content": "mov [di],dl"
+        },
+        {
+            "type": "text",
+            "content": "inc di"
+        },
+        {
+            "type": "text",
+            "content": "loop hex_loop"
+        },
+        {
+            "type": "text",
+            "content": "mov byte ptr [di],'$'"
+        },
+        {
+            "type": "text",
+            "content": "ret"
+        },
+        {
+            "type": "text",
+            "content": "dec2hex_str endp"
+        },
+        {
+            "type": "text",
+            "content": "bin2dec:"
+        },
+        {
+            "type": "text",
+            "content": "; 简化实现（略）"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "hex2dec:"
+        },
+        {
+            "type": "text",
+            "content": "; 简化实现（略）"
+        },
+        {
+            "type": "text",
+            "content": "jmp menu_loop"
+        },
+        {
+            "type": "text",
+            "content": "exit_prog:"
+        },
+        {
+            "type": "text",
+            "content": "mov ah,4Ch"
+        },
+        {
+            "type": "text",
+            "content": "int 21h"
+        },
+        {
+            "type": "text",
+            "content": "code ends"
+        },
+        {
+            "type": "text",
+            "content": "end start"
+        }
+    ]
+]

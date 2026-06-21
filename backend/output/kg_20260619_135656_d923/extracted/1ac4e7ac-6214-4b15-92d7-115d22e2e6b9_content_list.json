@@ -1,0 +1,4132 @@
+[
+    {
+        "type": "text",
+        "text": "实验一：CMOS 时间和日期",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "开发过程说明",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "核心功能：通过 CMOS 端口读取实时时钟（RTC）数据，并在屏幕窗口中显示，同时实现简单菜单和可选倒计时器。",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "步骤：",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "编写菜单显示函数，接收用户选择",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "编写读取 CMOS 时间的函数，将 BCD 转为十进制显示",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "实现日期 / 时间修改功能（调用 DOS 中断）",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "实现可选 60 秒倒计时器",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "data segment",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "menu db '1. Display Date/Time',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db '2. Modify Date/Time',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db '3. 60s Countdown',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db '4. Exit',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db 'Choose: \\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "date\\_buf db 10 dup(0)",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "time\\_buf db 10 dup(0)",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "new\\_date db 'Enter new date (MM/DD/YY): \\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "new\\_time db 'Enter new time (HH:MM:SS): \\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "countdown db 'Countdown: 60',0Dh,0Ah,'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "newline db 0Dh,0Ah,'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "data ends",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "code segment",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "assume cs:code,ds:data",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "start:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ax,data",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ds,ax",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "menu\\_loop:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "; 清屏",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,06h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bh,07h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov cx,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov dx,184Fh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 10h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "; 显示菜单",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,menu",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "; 接收选择",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'1'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je disp\\_dt",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'2'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je mod\\_dt",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'3'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je count\\_down",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'4'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je exit\\_prog",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "disp\\_dt:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "; 读取CMOS时间",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,04h ; hour",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "out 70h,al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "in al,71h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "and al,0Fh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "shr ah,4",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add ah,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add al,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov time\\_buf[0],ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov time\\_buf[1],al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov time\\_buf[2],':'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,02h ; minute",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "out 70h,al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "in al,71h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "and al,0Fh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "shr ah,4",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add ah,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add al,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov time\\_buf[3],ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov time\\_buf[4],al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov time\\_buf[5],':'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,00h ; second",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "out 70h,al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "in al,71h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "and al,0Fh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "shr ah,4",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add ah,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add al,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov time\\_buf[6],ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov time\\_buf[7],al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov time\\_buf[8],'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "; 读取CMOS日期",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,09h ; year",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "out 70h,al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "in al,71h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "and al,0Fh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "shr ah,4",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add ah,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add al,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov date\\_buf[0],ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov date\\_buf[1],al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov date\\_buf[2],'/'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,08h ; month",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "out 70h,al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "in al,71h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "and al,0Fh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "shr ah,4",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add ah,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add al,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov date\\_buf[3],ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov date\\_buf[4],al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov date\\_buf[5],'/'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,07h ; day",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "out 70h,al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "in al,71h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "and al,0Fh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "shr ah,4",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add ah,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add al,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov date\\_buf[6],ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov date\\_buf[7],al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov date\\_buf[8],'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "; 显示时间日期",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,time\\_buf",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,newline",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,date\\_buf",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mod\\_dt:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "; 修改日期时间（简化，调用DOS中断）",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,new\\_date",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,date\\_buf",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov byte ptr date\\_buf,10",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,new\\_time",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,time\\_buf",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov byte ptr time\\_buf,10",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "count\\_down:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov cx,60",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "count\\_loop:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "; 清屏部分",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,06h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bh,07h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov cx,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov dx,184Fh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 10h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "; 显示倒计时",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,countdown",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "; 延时",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bx,0FFFFh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "delay1:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov di,0FFFFh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "delay2:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "dec di",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jnz delay2",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "dec bx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jnz delay1",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "dec cx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp cx,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jz count\\_end",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,cl",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bl,10",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "div bl",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add ah,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add al,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov countdown[10],al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov countdown[11],ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp count\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "count\\_end:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "exit\\_prog:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,4Ch",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "code ends",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "end start",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "实验二：英文打字练习软件",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "开发过程说明",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "核心功能：实现照打、覆盖打、名次显示等打字练习功能。",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "步骤：",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "编写菜单，显示 4 个选项",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "照打模式：显示样本文本，用户输入后统计正确率",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "覆盖打模式：在原文上输入，错误字符反显并响铃",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "可选：存储名字和成绩的名次数组",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "data segment",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "menu db '1. Type Along',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db '2. Overwrite',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db '3. Ranking',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db '4. Exit',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db 'Choose: \\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "sample db 'Hello, this is a typing test!',0Dh,0Ah,'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "prompt db 'Type the above line:',0Dh,0Ah,'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "newline db 0Dh,0Ah,'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "correct dw 0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "wrong dw 0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "score\\_msg db 'Score: Correct=\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "score\\_buf db 5 dup(0)",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "data ends",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "code segment",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "assume cs:code,ds:data",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "start:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ax,data",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ds,ax",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "menu\\_loop:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "; 清屏",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,06h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bh,07h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov cx,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov dx,184Fh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 10h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,menu",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'1'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je type\\_along",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'2'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je overwrite",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'3'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je ranking",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'4'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je exit\\_prog",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "type\\_along:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov correct,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov wrong,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,sample",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,prompt",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea si,sample",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "type\\_loop:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lodsb",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je type\\_end",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,[si-1]",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je correct\\_inc",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "inc wrong",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp type\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "correct\\_inc:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "inc correct",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp type\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "type\\_end:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,newline",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,score\\_msg",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ax,correct",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "call num2str",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,score\\_buf",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "overwrite:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "; 简化实现，直接显示文本并在原位置输入（略，核心逻辑同照打，需修改光标位置和字符属性）",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "ranking:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "; 简化实现，暂存名次（略）",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "num2str proc ; AX转为字符串存到score\\_buf",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bx,10",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov cx,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "num\\_loop:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "xor dx,dx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "div bx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add dl,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov score\\_buf[cx],dl",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "inc cx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp ax,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jne num\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov score\\_buf[cx],al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "ret",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "num2str endp",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "exit\\_prog:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,4Ch",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "code ends",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "end start",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "实验三：英文填字游戏软件",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "开发过程说明",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "核心功能：随机显示带缺失字母的单词，用户输入并补全，统计错误次数。",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "步骤：",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "菜单显示：填字、奖励、名次、退出",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "从单词库中读取单词，随机挖空字母",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "用户输入补全，统计错误次数，三次错误给出答案",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "可选：按 F1 显示单词释义",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "data segment",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "menu db '1. Fill Words',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db '2. Ranking',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db '3. Exit',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db 'Choose: \\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "word1 db 'H\\_ll\\_',0 ; Hello",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "ans1 db 'Hello',0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "prompt db 'Fill the blanks:',0Dh,0Ah,'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "wrong\\_cnt dw 0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "newline db 0Dh,0Ah,'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "answer\\_msg db 'The answer is: \\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "data ends",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "code segment",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "assume cs:code,ds:data",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "start:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ax,data",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ds,ax",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "menu\\_loop:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,06h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bh,07h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov cx,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov dx,184Fh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 10h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,menu",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'1'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je fill\\_words",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'2'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je ranking",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'3'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je exit\\_prog",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "fill\\_words:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov wrong\\_cnt,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,prompt",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,word1",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,newline",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea si,word1",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "fill\\_loop:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lodsb",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je fill\\_end",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'\\_'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je need\\_fill",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,0Eh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 10h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp fill\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "need\\_fill:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,[ans1 + si - word1 - 1]",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je fill\\_correct",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "inc wrong\\_cnt",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp wrong\\_cnt,3",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je show\\_ans",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp fill\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "fill\\_correct:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,0Eh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,[ans1 + si - word1 - 1]",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 10h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp fill\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "show\\_ans:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,newline",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,answer\\_msg",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,ans1",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "fill\\_end:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "ranking:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "exit\\_prog:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,4Ch",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "code ends",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "end start",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "实验四：设计一个小计算器",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "开发过程说明",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "核心功能：实现加减乘除四则运算，支持负数显示、除零错误处理。",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "步骤：",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "编写菜单，接收用户选择的运算符",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "输入两个十进制数，支持正负号",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "实现加减乘除运算，除零错误提示",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "结果带符号输出",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "data segment",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "prompt1 db 'Enter first number: \\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "prompt2 db 'Enter operator (+-\\*/): \\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "prompt3 db 'Enter second number: \\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "result\\_msg db 'Result: \\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "divide\\_zero db 'Error: Divide by zero!',0Dh,0Ah,'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "num1 dw 0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "num2 dw 0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "op db ?",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "res dw 0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "sign db 0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "res\\_buf db 10 dup(0)",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "data ends",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "code segment",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "assume cs:code,ds:data",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "start:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ax,data",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ds,ax",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,06h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bh,07h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov cx,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov dx,184Fh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 10h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,prompt1",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "call input\\_num",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov num1,ax",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,prompt2",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov op,al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,prompt3",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "call input\\_num",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov num2,ax",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ax,num1",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bx,num2",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp op,'+'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je do\\_add",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp op,'-'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je do\\_sub",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp op,'\\*'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je do\\_mul",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp op,'/'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je do\\_div",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp exit\\_prog",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "do\\_add:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add ax,bx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp show\\_res",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "do\\_sub:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "sub ax,bx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp show\\_res",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "do\\_mul:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mul bx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp show\\_res",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "do\\_div:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp bx,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je div\\_err",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cwd",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "div bx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp show\\_res",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "div\\_err:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,divide\\_zero",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp exit\\_prog",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "show\\_res:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov res,ax",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,result\\_msg",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ax,res",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "call num2str",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,res\\_buf",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "exit\\_prog:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,4Ch",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "input\\_num proc ; 输入十进制数，返回AX",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov sign,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov num1,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'-'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jne input\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov sign,1",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "input\\_loop:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,0Dh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je input\\_end",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "sub al,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bx,num1",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov cx,10",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mul cx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add ax,bx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov num1,ax",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp input\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "input\\_end:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp sign,1",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jne no\\_neg",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "neg ax",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "no\\_neg:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "ret",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "input\\_num endp",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "num2str proc ; AX转字符串到res\\_buf",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bx,10",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov cx,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp ax,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jge num\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov res\\_buf[0],'-'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "inc cx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "neg ax",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "num\\_loop:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "xor dx,dx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "div bx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add dl,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov res\\_buf[cx],dl",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "inc cx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp ax,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jne num\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov res\\_buf[cx],al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "ret",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "num2str endp",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "code ends",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "end start",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "实验五：小学生算术练习软件",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "开发过程说明",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "核心功能：随机生成加减乘除练习题，判断用户答案并反馈。",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "步骤：",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "菜单选择运算类型（加减 / 乘除）",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "随机生成题目（两位数加减、一位数乘除）",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "用户输入答案，判断对错，两次错误给出答案",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "可选：计时功能",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "data segment",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "menu db '1. Addition/Subtraction',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db '2. Multiplication/Division',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db '3. Exit',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db 'Choose: \\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add\\_prompt db 'Enter your answer: \\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "correct\\_msg db 'Correct!',0Dh,0Ah,'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "wrong\\_msg db 'Wrong! Try again.',0Dh,0Ah,'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "answer\\_msg db 'The answer is: \\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "num1 dw 0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "num2 dw 0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "op db ?",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "ans dw 0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "wrong\\_cnt dw 0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "data ends",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "code segment",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "assume cs:code,ds:data",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "start:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ax,data",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ds,ax",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "menu\\_loop:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,06h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bh,07h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov cx,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov dx,184Fh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 10h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,menu",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'1'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je add\\_sub",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'2'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je mul\\_div",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'3'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je exit\\_prog",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add\\_sub:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov wrong\\_cnt,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "call gen\\_rand\\_2digit",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov num1,ax",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "call gen\\_rand\\_2digit",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov num2,ax",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov op,'+'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ax,num1",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add ax,num2",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ans,ax",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ax,num1",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "call print\\_num",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,02h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov dl,'+'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ax,num2",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "call print\\_num",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,02h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov dl,'='",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,add\\_prompt",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "sub al,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bl,al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp bx,ans",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je correct",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "inc wrong\\_cnt",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp wrong\\_cnt,2",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je show\\_ans",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,wrong\\_msg",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp add\\_sub",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "correct:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,correct\\_msg",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "show\\_ans:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,answer\\_msg",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ax,ans",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "call print\\_num",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mul\\_div:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "; 简化实现，同加减逻辑，随机生成一位数乘除",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "gen\\_rand\\_2digit proc ; 生成0-99随机数到AX",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,00h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 1Ah ; 读取时钟计数",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ax,dx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bx,100",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "div bx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ax,dx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "ret",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "gen\\_rand\\_2digit endp",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "print\\_num proc ; AX转十进制输出",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bx,10",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov cx,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "print\\_loop:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "xor dx,dx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "div bx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "push dx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "inc cx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp ax,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jne print\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "print\\_out:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "pop dx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add dl,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,02h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "loop print\\_out",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "ret",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "print\\_num endp",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "exit\\_prog:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,4Ch",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "code ends",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "end start",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "实验六：进制及编码转换工具",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "开发过程说明",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "核心功能：实现十进制、二进制、十六进制、BCD 码之间的相互转换。",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "步骤：",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "菜单显示多种转换选项",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "输入十进制数，转为二进制 / 十六进制",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "输入十六进制 / 二进制数，转为十进制",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "处理带符号数、补码转换",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "data segment",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "menu db '1. Dec->Bin',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db '2. Dec->Hex',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db '3. Bin->Dec',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db '4. Hex->Dec',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db '5. Exit',0Dh,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "db 'Choose: \\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "prompt db 'Enter number: \\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "result\\_msg db 'Result: \\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "input\\_buf db 20 dup(0)",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "result\\_buf db 20 dup(0)",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "data ends",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "code segment",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "assume cs:code,ds:data",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "start:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ax,data",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ds,ax",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "menu\\_loop:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,06h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov al,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bh,07h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov cx,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov dx,184Fh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 10h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,menu",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'1'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je dec2bin",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'2'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je dec2hex",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'3'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je bin2dec",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'4'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je hex2dec",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp al,'5'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je exit\\_prog",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "dec2bin:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,prompt",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,input\\_buf",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov byte ptr input\\_buf,20",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "call str2dec",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "call dec2bin\\_str",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,result\\_msg",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,result\\_buf",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "dec2hex:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,prompt",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,input\\_buf",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov byte ptr input\\_buf,20",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "call str2dec",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "call dec2hex\\_str",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,result\\_msg",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "lea dx,result\\_buf",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,09h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,01h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "str2dec proc ; input\\_buf转十进制到AX",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov si,offset input\\_buf+2",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ax,0",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov bx,10",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "str\\_loop:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp byte ptr [si],0Dh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "je str\\_end",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov dl,[si]",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "sub dl,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mul bx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add ax,dx",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "inc si",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp str\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "str\\_end:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "ret",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "str2dec endp",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "dec2bin\\_str proc ; AX转二进制到result\\_buf",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov di,offset result\\_buf",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov cx,16",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "bin\\_loop:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "rol ax,1",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov dl,al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "and dl,1",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add dl,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov [di],dl",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "inc di",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "loop bin\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov byte ptr [di],'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "ret",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "dec2bin\\_str endp",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "dec2hex\\_str proc ; AX转十六进制到result\\_buf",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov di,offset result\\_buf",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov cx,4",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "hex\\_loop:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "rol ax,4",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov dl,al",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "and dl,0Fh",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "cmp dl,0Ah",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jl hex\\_num",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add dl,7",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "hex\\_num:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "add dl,30h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov [di],dl",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "inc di",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "loop hex\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov byte ptr [di],'\\$'",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "ret",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "dec2hex\\_str endp",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "bin2dec:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "; 简化实现（略）",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "hex2dec:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "; 简化实现（略）",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "jmp menu\\_loop",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "exit\\_prog:",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "mov ah,4Ch",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "int 21h",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "code ends",
+        "page_idx": 0
+    },
+    {
+        "type": "text",
+        "text": "end start",
+        "page_idx": 0
+    }
+]

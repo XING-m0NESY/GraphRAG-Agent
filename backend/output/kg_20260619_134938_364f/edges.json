@@ -1,0 +1,580 @@
+[
+  {
+    "edge_id": "e1__工作于__e2__0",
+    "source_node_id": "e1",
+    "source_label": "李明",
+    "relation": "工作于",
+    "target_node_id": "e2",
+    "target_label": "北京大学计算机科学技术研究所",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e1__毕业于__e3__1",
+    "source_node_id": "e1",
+    "source_label": "李明",
+    "relation": "毕业于",
+    "target_node_id": "e3",
+    "target_label": "清华大学",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e1__导师__e4__2",
+    "source_node_id": "e1",
+    "source_label": "李明",
+    "relation": "导师",
+    "target_node_id": "e4",
+    "target_label": "张教授",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e4__任职于__e5__3",
+    "source_node_id": "e4",
+    "source_label": "张教授",
+    "relation": "任职于",
+    "target_node_id": "e5",
+    "target_label": "中国科学院",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e4__主持项目__e6__4",
+    "source_node_id": "e4",
+    "source_label": "张教授",
+    "relation": "主持项目",
+    "target_node_id": "e6",
+    "target_label": "深度学习模型可解释性研究",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e6__资助方__e7__5",
+    "source_node_id": "e6",
+    "source_label": "深度学习模型可解释性研究",
+    "relation": "资助方",
+    "target_node_id": "e7",
+    "target_label": "国家自然科学基金",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e6__成果发表于__e8__8",
+    "source_node_id": "e6",
+    "source_label": "深度学习模型可解释性研究",
+    "relation": "成果发表于",
+    "target_node_id": "e8",
+    "target_label": "《自然·机器智能》",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e6__成果发表于__e9__9",
+    "source_node_id": "e6",
+    "source_label": "深度学习模型可解释性研究",
+    "relation": "成果发表于",
+    "target_node_id": "e9",
+    "target_label": "《IEEE模式分析与机器智能汇刊》",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e10__是学生__e1__10",
+    "source_node_id": "e10",
+    "source_label": "王芳",
+    "relation": "是学生",
+    "target_node_id": "e1",
+    "target_label": "李明",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e10__就读于__e11__11",
+    "source_node_id": "e10",
+    "source_label": "王芳",
+    "relation": "就读于",
+    "target_node_id": "e11",
+    "target_label": "北京大学",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e10__参与课题__e12__12",
+    "source_node_id": "e10",
+    "source_label": "王芳",
+    "relation": "参与课题",
+    "target_node_id": "e12",
+    "target_label": "多模态知识图谱构建",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e12__隶属于__e13__13",
+    "source_node_id": "e12",
+    "source_label": "多模态知识图谱构建",
+    "relation": "隶属于",
+    "target_node_id": "e13",
+    "target_label": "科技部重点研发计划",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e12__牵头人__e1__14",
+    "source_node_id": "e12",
+    "source_label": "多模态知识图谱构建",
+    "relation": "牵头人",
+    "target_node_id": "e1",
+    "target_label": "李明",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e12__合作单位__e14__15",
+    "source_node_id": "e12",
+    "source_label": "多模态知识图谱构建",
+    "relation": "合作单位",
+    "target_node_id": "e14",
+    "target_label": "百度公司",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e12__合作单位__e15__16",
+    "source_node_id": "e12",
+    "source_label": "多模态知识图谱构建",
+    "relation": "合作单位",
+    "target_node_id": "e15",
+    "target_label": "阿里巴巴达摩院",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e12__合作单位__e16__17",
+    "source_node_id": "e12",
+    "source_label": "多模态知识图谱构建",
+    "relation": "合作单位",
+    "target_node_id": "e16",
+    "target_label": "中国科学技术大学",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e17__任职于__e14__18",
+    "source_node_id": "e17",
+    "source_label": "赵强",
+    "relation": "任职于",
+    "target_node_id": "e14",
+    "target_label": "百度公司",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e17__主导开发__e18__20",
+    "source_node_id": "e17",
+    "source_label": "赵强",
+    "relation": "主导开发",
+    "target_node_id": "e18",
+    "target_label": "百度百科知识抽取系统",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e10__合作发表论文__e20__21",
+    "source_node_id": "e10",
+    "source_label": "王芳",
+    "relation": "合作发表论文",
+    "target_node_id": "e20",
+    "target_label": "面向开放域的实体链接与关系联合抽取",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e17__合作发表论文__e20__22",
+    "source_node_id": "e17",
+    "source_label": "赵强",
+    "relation": "合作发表论文",
+    "target_node_id": "e20",
+    "target_label": "面向开放域的实体链接与关系联合抽取",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e20__发表于__e19__23",
+    "source_node_id": "e20",
+    "source_label": "面向开放域的实体链接与关系联合抽取",
+    "relation": "发表于",
+    "target_node_id": "e19",
+    "target_label": "国际数据科学会议",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e1__合作发布__e23__25",
+    "source_node_id": "e1",
+    "source_label": "李明",
+    "relation": "合作发布",
+    "target_node_id": "e23",
+    "target_label": "OpenKG",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e22__任职于__e21__26",
+    "source_node_id": "e22",
+    "source_label": "陈教授",
+    "relation": "任职于",
+    "target_node_id": "e21",
+    "target_label": "上海交通大学",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e22__合作发布__e23__27",
+    "source_node_id": "e22",
+    "source_label": "陈教授",
+    "relation": "合作发布",
+    "target_node_id": "e23",
+    "target_label": "OpenKG",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e23__数据来源__e24__28",
+    "source_node_id": "e23",
+    "source_label": "OpenKG",
+    "relation": "数据来源",
+    "target_node_id": "e24",
+    "target_label": "维基百科中文",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e23__数据来源__e25__29",
+    "source_node_id": "e23",
+    "source_label": "OpenKG",
+    "relation": "数据来源",
+    "target_node_id": "e25",
+    "target_label": "百度百科",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e23__数据来源__e26__30",
+    "source_node_id": "e23",
+    "source_label": "OpenKG",
+    "relation": "数据来源",
+    "target_node_id": "e26",
+    "target_label": "政府公开数据",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e23__数据来源__e27__31",
+    "source_node_id": "e23",
+    "source_label": "OpenKG",
+    "relation": "数据来源",
+    "target_node_id": "e27",
+    "target_label": "学术论文库",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e23__数据来源__e28__32",
+    "source_node_id": "e23",
+    "source_label": "OpenKG",
+    "relation": "数据来源",
+    "target_node_id": "e28",
+    "target_label": "新闻媒体语料",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e27__维护方__e29__33",
+    "source_node_id": "e27",
+    "source_label": "学术论文库",
+    "relation": "维护方",
+    "target_node_id": "e29",
+    "target_label": "国家图书馆",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e29__位于__e30__34",
+    "source_node_id": "e29",
+    "source_label": "国家图书馆",
+    "relation": "位于",
+    "target_node_id": "e30",
+    "target_label": "北京市海淀区",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e31__秘书处位于__e32__36",
+    "source_node_id": "e31",
+    "source_label": "人工智能产业联盟",
+    "relation": "秘书处位于",
+    "target_node_id": "e32",
+    "target_label": "杭州市未来科技城",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e23__合作项目__e37__43",
+    "source_node_id": "e23",
+    "source_label": "OpenKG",
+    "relation": "合作项目",
+    "target_node_id": "e37",
+    "target_label": "Wikidata",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  },
+  {
+    "edge_id": "e39__任职于__e38__44",
+    "source_node_id": "e39",
+    "source_label": "米勒教授",
+    "relation": "任职于",
+    "target_node_id": "e38",
+    "target_label": "德国马克斯·普朗克信息学研究所",
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ]
+  }
+]

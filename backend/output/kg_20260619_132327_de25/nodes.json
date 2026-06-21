@@ -1,0 +1,488 @@
+[
+  {
+    "node_id": "e1",
+    "label": "大模型应用开发实习生",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e2",
+    "label": "辽宁师范大学",
+    "entity_type": "Organization",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Organization"
+    }
+  },
+  {
+    "node_id": "e3",
+    "label": "计算机科学与技术",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e4",
+    "label": "Python",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e5",
+    "label": "Java",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e6",
+    "label": "SQL",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e7",
+    "label": "LangChain",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e8",
+    "label": "LangGraph",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e9",
+    "label": "Dify",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e10",
+    "label": "Milvus",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e11",
+    "label": "n8n",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e12",
+    "label": "FastAPI",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e13",
+    "label": "SpringBoot",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e14",
+    "label": "LoRA",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e15",
+    "label": "PyCharm",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e16",
+    "label": "Git",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e17",
+    "label": "Postman",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e18",
+    "label": "Jupyter",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e19",
+    "label": "IDEA",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e20",
+    "label": "企业级 GraphRAG 本地多模态知识库构建",
+    "entity_type": "Event",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Event"
+    }
+  },
+  {
+    "node_id": "e21",
+    "label": "Neo4j",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e22",
+    "label": "Microsoft GraphRAG",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e23",
+    "label": "基于 Multi-Agent 架构的游戏饰品购买智能咨询系统开发",
+    "entity_type": "Event",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Event"
+    }
+  },
+  {
+    "node_id": "e24",
+    "label": "DeepSeek",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e25",
+    "label": "Text2Cypher",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e26",
+    "label": "大学英语4级",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  },
+  {
+    "node_id": "e27",
+    "label": "大学英语6级",
+    "entity_type": "Other",
+    "occurrence_count": 1,
+    "provenance": [
+      {
+        "document_id": "page_0000",
+        "page_idx": 0,
+        "bbox": [],
+        "alignment_status": "match_exact",
+        "grounded": true
+      }
+    ],
+    "attributes": {
+      "entity_type": "Other"
+    }
+  }
+]

@@ -1,0 +1,1 @@
+AI safety text for testing KG pipeline.
